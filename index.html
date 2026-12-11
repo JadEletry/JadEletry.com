@@ -1,430 +1,258 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en" data-theme="dark">
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jad Eletry</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="text/javascript" src="https://code.jquery.com/jquery-latest.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/js/all.min.js"
-    integrity="sha512-cyAbuGborsD25bhT/uz++wPqrh5cqPh1ULJz4NSpN9ktWcA6Hnh9g+CWKeNx2R0fgQt+ybRXdabSBgYXkQTTmA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="script.js" type="text/javascript"></script>
-  <link type="text/css" rel="stylesheet" href="https://fakedomain.com/smilemachine/html.css" />
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- =====================================================================
+       SEO + SOCIAL PREVIEW
+       Search engines and LinkedIn/Slack previews read these tags directly,
+       so they live here rather than in content.js. Update them if your name,
+       role or pitch changes.
+       ===================================================================== -->
+  <title>Jad Eletry · Data Engineer</title>
+  <meta name="description" content="Jad Eletry, Data Engineer in the Toronto area. I turn messy data and complex systems into reliable, useful products with SQL, Python and cloud pipelines.">
+  <meta name="author" content="Jad Eletry">
+  <link rel="canonical" href="https://www.jadeletry.com/">
+  <meta name="theme-color" content="#0b0d10">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.jadeletry.com/">
+  <meta property="og:site_name" content="Jad Eletry">
+  <meta property="og:title" content="Jad Eletry · Data Engineer">
+  <meta property="og:description" content="I turn messy data and complex systems into reliable, useful products.">
+  <meta property="og:image" content="https://www.jadeletry.com/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jad Eletry, Data Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Fonts are self-hosted (no third-party requests) and preloaded. -->
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Apply the saved theme before the page paints (prevents a flash). Dark is the default. -->
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <!-- content.js holds all text; main.js renders it. Both are tiny and deferred. -->
+  <script src="content.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+
+  <!-- Structured data: helps Google show your name, role and profiles. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jad Eletry",
+    "jobTitle": "Data Engineer",
+    "url": "https://www.jadeletry.com/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Pickering", "addressRegion": "ON", "addressCountry": "CA" },
+    "alumniOf": "Ontario Tech University",
+    "sameAs": ["https://www.linkedin.com/in/jad-eletry", "https://github.com/JadEletry"]
+  }
+  </script>
 </head>
 
 <body>
-  <div class="scroll-up-btn">
-    <i class="fas fa-angle-up"></i>
-  </div>
-  <nav class="navbar">
-    <div class="max-width">
-      <div class="logo"><a href="#home">Port<span>folio.</span></a></div>
-      <ul class="menu">
-        <li><a href="#home" class="menu-btn">Home</a></li>
-        <li><a href="#about" class="menu-btn">About</a></li>
-        <li><a href="#projects" class="menu-btn">Projects</a></li>
-        <li><a href="#skills" class="menu-btn">Skills</a></li>
-        <li><a href="#contact" class="menu-btn">Contact</a></li>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite: referenced below with <svg><use href="#i-name"/></svg> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.2a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.6A8.5 8.5 0 1 1 10.4 3.5a6.6 6.6 0 0 0 10.1 10.1Z"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+  </svg>
+
+  <!-- ============================== NAVIGATION ============================== -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true" data-bind="initials"></span>
+        <span class="brand-name" data-bind="name"></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="menu-btn">
-        <i class="fas fa-bars"></i>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- home section start  -->
-  <section class="home" id="home">
-    <canvas id="matrix-canvas"></canvas>
-    <div class="max-width">
-      <div class="home-content">
-        <div class="text-1">Hello, my name is</div>
-        <div class="text-2">Jad Eletry</div>
-        <div class="text-3">And I'm a <span class="typing"></span></div>
-        <a href="./Downloads/Jad Eletry Resume.pdf" download>Download my Resume</a>
+  <main id="main">
+    <noscript>
+      <p class="container noscript">This site needs JavaScript to show its content. You can still <a href="Downloads/Jad%20Eletry%20Resume.pdf">download my résumé</a> or email <a href="mailto:jeletry@gmail.com">jeletry@gmail.com</a>.</p>
+    </noscript>
 
-        <a href="#about" class="explore-link">
-          <span>Explore More</span>
-          <i class="fas fa-chevron-right"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="max-width">
-      <h2 class="title">About Me</h2>
-      <div class="about-content">
-        <div class="column left">
-          <img src="images/profile-icon.png" alt="Your Image">
+    <!-- ================================ HERO ================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status" id="hero-status" hidden><span class="status-dot" aria-hidden="true"></span><span data-bind="availability"></span></p>
+          <h1 id="hero-title" data-bind="name"></h1>
+          <p class="hero-role" data-bind="role"></p>
+          <p class="hero-pitch" data-bind="pitch"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">View my work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#contact">Contact me</a>
+          </div>
+          <ul class="hero-links" id="hero-links"></ul>
         </div>
-        <div class="column right">
-          <div class="text">I'm Jad and I'm a <span class="typing-2"></span></div>
-          <p>
-            With a degree in Software Engineering from Ontario Tech University, I’ve developed expertise across cloud
-            computing (AWS, Azur, and GCP), full-stack development, machine learning, and DevOps. My background combines
-            hands-on experience with a strong academic foundation in modern technologies like IoT, distributed systems,
-            and AI
-            <br /><br />
-            Professionally, I have worked on enhancing security protocols, automating routine checks to improve
-            efficiency, and developing tools to monitor application security metrics. Through these experiences, I’ve
-            demonstrated my ability to reduce manual oversight and streamline operations using DevOps practices, with a
-            strong focus on Java, Python, and cloud-native solutions.
-            <br /><br />
-            I’ve built tools to enhance security, automate operations, and optimize cloud-based workflows—leveraging
-            Java, Python, CI/CD pipelines, and agile methodologies. I actively integrate Generative AI tools such as
-            ChatGPT and GitHub Copilot into my workflow to improve productivity and ideation.
-            <br /><br />
+        <!-- Decorative diagram (messy inputs -> pipeline -> trusted outputs), drawn by main.js -->
+        <div class="hero-visual" id="hero-visual" aria-hidden="true"></div>
+      </div>
+    </section>
 
-            Currently, I’m pursuing advanced certifications while continuing to build solutions that are reliable,
-            efficient, and innovative. My goal is to bring a versatile mindset and technical depth to any software
-            engineering challenge.
+    <!-- ================================ ABOUT =============================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy" data-reveal>
+          <h2 class="section-title" id="about-title">About</h2>
+          <div class="prose" id="about-text"></div>
+        </div>
+        <aside class="profile-card" id="profile-card" aria-label="Quick facts" data-reveal></aside>
+      </div>
+    </section>
+
+    <!-- ============================= EXPERIENCE ============================= -->
+    <section class="section band-alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="experience-title">Experience</h2>
+          <p class="lede" data-intro="experience"></p>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS ============================== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="lede" data-intro="projects"></p>
+        </header>
+        <div class="project-grid" id="project-grid"></div>
+        <div class="more-wrap">
+          <button class="btn btn-ghost" id="more-projects" type="button" aria-expanded="false" aria-controls="project-grid" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== SKILLS =============================== -->
+    <section class="section band-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head section-head-row" data-reveal>
+          <div>
+            <h2 class="section-title" id="skills-title">Skills</h2>
+            <p class="lede" data-intro="skills"></p>
+          </div>
+          <p class="legend">
+            <span><span class="tag tag-core">Core</span> day to day</span>
+            <span><span class="tag tag-familiar">Familiar</span> working knowledge</span>
           </p>
-        </div>
+        </header>
+        <div class="skills-grid" id="skills-grid"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <!-- Projects section start -->
-  <section class="projects" id="projects">
-    <div class="max-width">
-      <h2 class="title">Projects</h2>
-      <div class="proj-content">
-
-        <!-- Vapor Runner (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-gamepad"></i></span>
-              <div class="text">Vapor Runner</div>
-              <p>Vapor Runner is a mini run‐like game that generates an infinite number of tiles sequentially and
-                randomly over a plane.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/Vapor-Runner" class="half">View Code</a>
-              <a href="./demos/VaporRunner.html" class="half">Watch Demo</a>
-            </div>
-          </div>
+    <!-- =============================== CONTACT ============================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy" data-reveal>
+          <h2 class="section-title" id="contact-title">Let’s talk</h2>
+          <p class="lede" data-intro="contact"></p>
+          <ul class="contact-list" id="contact-list"></ul>
+          <a class="btn btn-primary" id="resume-btn" href="#" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download résumé
+          </a>
         </div>
 
-        <!-- P2P Social (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-users"></i></span>
-              <div class="text">P2P Social</div>
-              <p>A distributed social networking system built using peer‐to‐peer networks and blockchain. It ensures
-                secure, immutable, and decentralized content distribution.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/Abbas-Rizvi/p2p-social" class="half">View Code</a>
-              <a href="./demos/p2pMerged.html" class="half">Watch Demo</a>
-            </div>
+        <form class="contact-form" id="contact-form" novalidate data-reveal>
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+            <p class="field-error" id="cf-name-error" hidden>Please enter your name.</p>
           </div>
-        </div>
-
-        <!-- A* Algorithm Visualizer (live) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-route"></i></span>
-              <div class="text">A* Algorithm Visualizer</div>
-              <p>This project visualizes the shortest path between two nodes using the A* algorithm.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/A-Star-Algoirthm-Visualizer" class="half">View Code</a>
-              <a href="https://a-star-web.onrender.com/" class="half">Live Demo</a>
-            </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+            <p class="field-error" id="cf-email-error" hidden>Please enter a valid email address.</p>
           </div>
-        </div>
-
-        <!-- AWS Email Application (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-envelope"></i></span>
-              <div class="text">AWS Email Application</div>
-              <p>An AWS‐based email application that allows users to subscribe to a newsletter via a web form, store
-                subscription info in DynamoDB, generate a CSV, and send personalized emails via Lambda, SES, and S3.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/aws-email-app" class="half">View Code</a>
-              <a href="./demos/EmailApp.html" class="half">Watch Demo</a>
-            </div>
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+            <p class="field-error" id="cf-message-error" hidden>Please write a short message.</p>
           </div>
-        </div>
-
-        <!-- AWS Text-to-Speech Converter (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-microphone"></i></span>
-              <div class="text">AWS Text-to-Speech Converter</div>
-              <p>An AWS Lambda function that converts text to speech using AWS Polly. The project is managed via
-                Terraform.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/aws-text-to-speech" class="half">View Code</a>
-              <a href="./demos/tts.html" class="half">Watch Demo</a>
-            </div>
+          <!-- Honeypot: hidden from people, catches spam bots. -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-company">Company</label>
+            <input id="cf-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
-        </div>
-
-        <!-- Adaptive Cruise Control (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-car"></i></span>
-              <div class="text">Adaptive Cruise Control</div>
-              <p>Contributed adaptive cruise control features into an autonomous vehicle stack (Autoware) using LiDAR,
-                YOLO, and other AI technologies to enhance safety and efficiency.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/Mohammad0336/Adaptive_Cruise_Control" class="half">View Code</a>
-              <a href="./demos/ACC.html" class="half">Watch Demo</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Smartplay Sports App (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fab fa-android"></i></span>
-              <div class="text">Smartplay Sports App</div>
-              <p>An Android app offering real‐time sports highlights, podcasts, and venue searches, with Google Maps,
-                YouTube & Spotify integration.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/Mohammad0336/Mobile_Final_Project" class="half">View Code</a>
-              <a href="demos/SmartPlay.html" class="half">Watch Demo</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Alternative Personal Portfolio (recording) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-link"></i></span>
-              <div class="text">Alternative Personal Portfolio</div>
-              <p>A modern portfolio website built with Next.js and Aceternity Tailwind components.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/Jad-Eletry-2025" class="half">View Code</a>
-              <a href="./demos/AltPortfolio.html" class="half">Watch Demo</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Smart Job Tracker (live) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-briefcase"></i></span>
-              <div class="text">Smart Job Tracker</div>
-              <p>An AI-powered job application tracker that lets you organize job submissions and generate resume
-                insights using Groq + OpenAI integration.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/smart-job-tracker" class="half">View Code</a>
-              <a href="https://smart-job-tracker.vercel.app/" class="half">Live Demo</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ML Project: Ridge Regression (Polynomial) -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-chart-line"></i></span>
-              <div class="text">Ridge Regression</div>
-              <p>A Ridge Regression model with polynomial feature expansion which allows tuning of polynomial
-                degree and regularization strength to explore underfitting and overfitting behavior on training and test
-                data.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/ml-ridge-regression" class="half">View Code</a>
-              <a href="https://ml-ridge-regression-h693wvp5kevsetdrhpzmmi.streamlit.app/" class="half">Live Demo</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ML Project: Polynomial Regression -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-wave-square"></i></span>
-              <div class="text">Polynomial Regression</div>
-              <p>A polynomial regression model to fit non-linear trends in synthetic data with an adjustable
-                polynomial degree to observe curve fitting and prediction accuracy.
-              </p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/ml-polynomial-regression" class="half">View Code</a>
-              <a href="https://ml-polynomial-regression-y4tntxhhduakefimktasj2.streamlit.app/" class="half">Live
-                Demo</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ML Project: Multiclass Classification -->
-        <div class="card hover-split">
-          <div class="box">
-            <div class="card-content">
-              <span style="font-size:25px;"><i class="fas fa-layer-group"></i></span>
-              <div class="text">Multiclass Classification</div>
-              <p>A multiclass classifier using a deep neural network on the Fashion MNIST dataset with
-                TensorFlow and Keras.</p>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/JadEletry/multiclass-classification" class="half">View Code</a>
-              <a href="https://multiclass-classification-ekx8bwykdmtpg2appi8qrxz.streamlit.app/" class="half">Live
-                Demo</a>
-            </div>
-          </div>
-        </div>
-
+          <button class="btn btn-primary btn-block" id="cf-submit" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
+    </section>
+  </main>
+
+  <!-- ================================ FOOTER ================================ -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> <span data-bind="name"></span></p>
+      <a class="to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
-  </section>
+  </footer>
 
-  <!-- Skills section -->
-  <section class="skills" id="skills">
-    <div class="max-width">
-      <h2 class="title">My Skills</h2>
-      <div class="skills-content">
-        <div class="column left">
-          <div class="text">My skills & experience</div>
-          <p>
-            My journey through professional work, academic collaborations, and independent projects has equipped me with
-            a wide range of skills, including programming
-            languages, frameworks, and developer tools. I continuously learn new technologies to stay updated with
-            industry trends.
-          </p>
-          <a href="#projects" class="read-more">Explore my projects</a>
+  <!-- ========================== CASE-STUDY WINDOW =========================== -->
+  <dialog class="dialog" id="case-dialog" aria-labelledby="case-title">
+    <div class="dialog-inner">
+      <header class="dialog-head">
+        <div>
+          <p class="kicker" id="case-kicker"></p>
+          <h2 class="dialog-title" id="case-title"></h2>
         </div>
-        <div class="column right">
-          <div class="skills-list-container">
-            <div class="skills-category">
-              <strong><i style="color: mediumslateblue" class="fa-solid fa-code"></i>&nbsp; Languages &
-                Frameworks</strong>
-              <ul>
-                <li>Python (Flask, Django)</li>
-                <li>Java</li>
-                <li>JavaScript / TypeScript (React, Next.js, Node.js)</li>
-                <li>Dart (Flutter)</li>
-                <li>SQL, PostgreSQL, MongoDB, Firebase</li>
-                <li>HTML5, CSS3, Tailwind CSS</li>
-              </ul>
-            </div>
-
-            <div class="skills-category">
-              <strong><i style="color: mediumslateblue" class="fa-solid fa-wrench"></i>&nbsp; Developer Tools</strong>
-              <ul>
-                <li>Git & GitHub</li>
-                <li>Vite, Postman</li>
-                <li>VS Code, IntelliJ, Figma</li>
-                <li>Docker, Kubernetes, Terraform</li>
-                <li>GitHub Actions, Jenkins</li>
-                <li>Agile Methodologies</li>
-                <li> PyTest, JUnit</li>
-                <li>Jira, Notion</li>
-                <li>Windows, Linux</li>
-              </ul>
-            </div>
-            <div class="skills-category">
-              <strong><i style="color: mediumslateblue" class="fa-solid fa-cloud"></i>&nbsp; Cloud &
-                Technologies</strong>
-              <ul>
-                <li>AWS: EC2. S3. Lambda, RDS, CloudFormation, IAM</li>
-                <li>Azure: AKS, Functions, Logic Apps, Entra ID</li>
-                <li>GCP: BigQuery, Firebase, GKE</li>
-                <li>Apache Kafka</li>
-              </ul>
-            </div>
-            <div class="skills-category">
-              <strong><i style="color: mediumslateblue" class="fas fa-brain"></i>&nbsp; Machine Learning & AI:</strong>
-              <ul>
-                <li>TensorFlow, PyTorch, scikit-learn</li>
-                <li>Pandas, NumPy, Matplotlib</li>
-                <li>AWS SageMaker, Azure Cognitive Services, OpenAI API</li>
-                <li>GitHub Copilot, ChatGPT</li>
-              </ul>
-            </div>
-            <div class="skills-category">
-              <strong><i style="color: mediumslateblue" class="fa-solid fa-handshake"></i>&nbsp; Soft Skills</strong>
-              <ul>
-                <li>Proactive Communication</li>
-                <li>Initiative & Self-Motivation</li>
-                <li>Accountability</li>
-                <li>Collaboration & Team Support</li>
-                <li>Adaptability to Change</li>
-                <li>Focus & Follow-Through</li>
-                <li>Constructive Feedback Exchange</li>
-                <li>Attention to Detail</li>
-              </ul>
-            </div>
-            <div class="skills-category">
-              <strong><i style="color: mediumslateblue" class="fas fa-book-open"></i>&nbsp; Currently Learning</strong>
-              <ul>
-                <li>C#, .NET</li>
-                <li>OpenAI & Prompt Engineering</li>
-                <li>GraphQL</li>
-                <li>Generative AI</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+        <button class="icon-btn" id="case-close" type="button" aria-label="Close case study">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <div class="dialog-body" id="case-body"></div>
     </div>
-  </section>
-
-
-
-  <!-- Contact section start -->
-  <section class="contact" id="contact">
-    <div class="max-width">
-      <h2 class="title">Contact me</h2>
-      <div class="contact-content">
-        <div class="column left">
-          <div class="text">Get in Touch</div>
-          <div class="icons">
-            <div class="row">
-              <span style="font-size: 25px;"><i class="fas fa-user"></i></span>
-              <div class="info">
-                <div class="head">Name</div>
-                <div class="sub-title">Jad Eletry</div>
-              </div>
-            </div>
-            <div class="row">
-              <span style="font-size: 25px;"><i class="fas fa-map-marker-alt"></i></span>
-              <div class="info">
-                <div class="head">Address</div>
-                <div class="sub-title">Pickering, Ontario</div>
-              </div>
-            </div>
-            <div class="row">
-              <span style="font-size: 25px;"><i class="fas fa-envelope"></i></span>
-              <div class="info">
-                <div class="head">Email</div>
-                <div class="sub-title">jeletry@gmail.com</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="column right">
-          <p>If you have any further inquiries, you can email me and ask. Just click the email message
-            below.</p>
-          <span style="display: inline"><a href="mailto:jeletry@gmail.com" target="_blank"><i
-                class="fas fa-paper-plane fa-1x"></i>&nbsp;&nbsp;Send a message...</a></span>
-        </div>
-      </div>
-    </div>
-  </section>
+  </dialog>
 </body>
-
 </html>
