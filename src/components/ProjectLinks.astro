@@ -1,0 +1,31 @@
+---
+/** "Live demo ↗" (or "Demo video ↗") and "GitHub ↗" links for a project. */
+import Icon from './Icon.astro';
+import type { Project } from '../lib/content';
+import { withBase } from '../lib/format';
+
+interface Props {
+  project: Project;
+}
+const { demo, github } = Astro.props.project.data;
+const isVideo = demo ? /\.(mp4|webm|mov)([?#]|$)/i.test(demo) : false;
+---
+
+{
+  demo && (
+    <a class="link-arrow" href={withBase(demo)} target="_blank" rel="noopener">
+      {isVideo ? 'Demo video' : 'Live demo'}
+      <Icon name="arrow-up-right" />
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+{
+  github && (
+    <a class="link-arrow" href={withBase(github)} target="_blank" rel="noopener">
+      <Icon name="github" />
+      GitHub
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}

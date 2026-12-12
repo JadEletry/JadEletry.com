@@ -1,0 +1,212 @@
+---
+/**
+ * One project card. Used by Projects.astro.
+ * If the project has case-study text, the whole card opens it.
+ */
+import Icon from './Icon.astro';
+import ProjectCover from './ProjectCover.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import { hasCaseStudy, type Project } from '../lib/content';
+import { formatDate, textWithPlaceholders, withBase } from '../lib/format';
+
+interface Props {
+  project: Project;
+  /** Position in its grid, used to stagger the reveal animation. */
+  index: number;
+}
+const { project, index } = Astro.props;
+const p = project.data;
+const caseStudy = hasCaseStudy(project);
+---
+
+<li class="card-wrap" data-reveal style={`--reveal-delay: ${(index % 3) * 80}ms`}>
+  <article class="card" data-spotlight>
+    <ProjectCover project={project} />
+    <div class="card-body">
+      <p class="card-meta">
+        <time datetime={p.date.toISOString().slice(0, 10)}>{formatDate(p.date)}</time>
+        {p.featured && <span class="badge">Featured</span>}
+        {p.draft && <span class="badge draft">Draft (hidden on live site)</span>}
+      </p>
+      <h3 class="card-title">
+        {
+          caseStudy ? (
+            <a
+              class="card-link"
+              href={withBase(`/projects/${project.id}/`)}
+              data-case-open={project.id}
+              set:html={textWithPlaceholders(p.title)}
+            />
+          ) : (
+            <span set:html={textWithPlaceholders(p.title)} />
+          )
+        }
+      </h3>
+      <p class="card-desc" set:html={textWithPlaceholders(p.description)} />
+      {
+        p.tags.length > 0 && (
+          <ul class="tags" aria-label="Technologies">
+            {p.tags.map((tag) => (
+              <li class="tag">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="card-links">
+        {
+          caseStudy && (
+            <span class="case-cue" aria-hidden="true">
+              Case study
+              <Icon name="arrow-right" />
+            </span>
+          )
+        }
+        <ProjectLinks project={project} />
+      </div>
+    </div>
+  </article>
+</li>
+
+<style>
+  .card-wrap {
+    display: flex;
+  }
+  .card {
+    flex: 1;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+    transition:
+      border-color var(--dur) ease,
+      transform 400ms var(--ease-out),
+      box-shadow 400ms var(--ease-out);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  /* Soft light that follows the pointer (position set in main.ts). */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 0%),
+      var(--accent-glow),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 400ms ease;
+    pointer-events: none;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  /* The drawing only moves while the card is hovered or focused. */
+  .card :global(.art *) {
+    animation-play-state: paused;
+  }
+  .card:hover :global(.art *),
+  .card:focus-within :global(.art *) {
+    animation-play-state: running;
+  }
+  .card:has(.card-link):hover {
+    transform: translateY(-3px);
+  }
+  .card:has(.card-link):hover :global(.cover svg) {
+    transform: scale(1.04);
+  }
+  .card:focus-within {
+    border-color: var(--accent);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    padding: 1.4rem 1.4rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-subtle);
+  }
+  .badge {
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .badge.draft {
+    background: rgb(245 158 11 / 0.15);
+    color: #f59e0b;
+  }
+  .card-title {
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+  }
+  .card-link {
+    text-decoration: none;
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  /* Makes the whole card clickable while keeping real links on top. */
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .card-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .card-body .tags {
+    margin-top: 0.25rem;
+  }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+  .card-links :global(a) {
+    position: relative;
+    z-index: 2;
+  }
+  .case-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-right: auto;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  .case-cue :global(svg) {
+    width: 0.95em;
+    height: 0.95em;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .card:hover .case-cue :global(svg) {
+    transform: translateX(3px);
+  }
+</style>

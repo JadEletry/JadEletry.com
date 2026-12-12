@@ -1,0 +1,226 @@
+---
+/** About section: your About text (body of content/profile.md), photo and quick facts. */
+import { Picture } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import type { Profile } from '../lib/content';
+import { highlightPlaceholders, stripBrackets, textWithPlaceholders } from '../lib/format';
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  profile: Profile;
+  heading: { title: string };
+}
+const { profile, heading } = Astro.props;
+const p = profile.data;
+const photo = resolveImage(p.photo);
+const html = highlightPlaceholders(profile.rendered?.html ?? '');
+/** "Based in" → "based_in", like a column name. */
+const column = (label: string) => stripBrackets(label).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHeading id="about-title" title={heading.title} />
+
+    <div class="about-grid">
+      <div class="prose about-text" data-reveal set:html={html} />
+
+      <aside class="about-aside" data-reveal style="--reveal-delay: 120ms" aria-label="Quick facts">
+        {
+          photo && (
+            <div class="portrait">
+              <Picture
+                src={photo}
+                alt={stripBrackets(p.photoAlt ?? p.name)}
+                widths={[320, 480, 720]}
+                sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 40vw, 90vw"
+                formats={['avif', 'webp']}
+                loading="lazy"
+              />
+            </div>
+          )
+        }
+
+        <!-- Quick facts, styled as the result of a database query. -->
+        <div class="query" data-spotlight>
+          <div class="query-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="file">profile.sql</span>
+          </div>
+          <p class="query-line" aria-hidden="true">
+            <span class="kw">SELECT</span> * <span class="kw">FROM</span> profile <span class="kw">WHERE</span> name = <span class="str">'{stripBrackets(p.name)}'</span>;<span class="caret"></span>
+          </p>
+          {
+            p.facts.length > 0 && (
+              <dl class="facts">
+                {p.facts.map((fact) => (
+                  <div class="fact">
+                    <dt>
+                      <span aria-hidden="true">{column(fact.label)}</span>
+                      <span class="sr-only">{stripBrackets(fact.label)}</span>
+                    </dt>
+                    <dd set:html={textWithPlaceholders(fact.value)} />
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+          <p class="query-foot" aria-hidden="true">
+            <span class="ok"></span>{p.facts.length} row{p.facts.length === 1 ? '' : 's'} returned
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 56rem) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 1fr);
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
+  }
+
+  .about-text {
+    font-size: var(--step-1);
+    line-height: 1.7;
+  }
+
+  .about-aside {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 32rem;
+  }
+
+  .portrait {
+    aspect-ratio: 4 / 5;
+    width: min(100%, 18rem);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- Query card ---- */
+  .query {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .query::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(20rem circle at var(--mx, 85%) var(--my, 0%), var(--accent-glow), transparent 60%);
+  }
+  .query-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-subtle);
+    font-size: 0.8rem;
+  }
+  .dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+  .dots i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .query-line {
+    padding: 1rem 1.25rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  .kw {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .str {
+    color: var(--text);
+  }
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.1em;
+    margin-left: 0.25em;
+    vertical-align: -0.2em;
+    background: var(--accent);
+    animation: caret 1.1s steps(1) infinite;
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .facts {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .fact:nth-child(odd) {
+    background: color-mix(in srgb, var(--bg-soft) 60%, transparent);
+  }
+  .fact dt {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--text-subtle);
+  }
+  .fact dd {
+    margin: 0;
+    color: var(--text);
+  }
+  @media (max-width: 26rem) {
+    .fact {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
+  }
+
+  .query-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    color: var(--text-subtle);
+    font-size: 0.8rem;
+  }
+  .ok {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>

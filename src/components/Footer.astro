@@ -1,0 +1,96 @@
+---
+/** Bottom of every page: copyright, social links, back-to-top. */
+import Icon from './Icon.astro';
+import type { Profile } from '../lib/content';
+import { stripBrackets } from '../lib/format';
+
+interface Props {
+  profile: Profile['data'];
+}
+const { profile: p } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="copyright">© {year} {stripBrackets(p.name)}</p>
+    <ul class="footer-social">
+      {
+        p.github && (
+          <li>
+            <a class="icon-link" href={p.github} rel="me noopener" target="_blank" aria-label="GitHub (opens in a new tab)">
+              <Icon name="github" size={18} />
+            </a>
+          </li>
+        )
+      }
+      {
+        p.linkedin && (
+          <li>
+            <a class="icon-link" href={p.linkedin} rel="me noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)">
+              <Icon name="linkedin" size={18} />
+            </a>
+          </li>
+        )
+      }
+      {
+        p.email && (
+          <li>
+            <a class="icon-link" href={`mailto:${p.email}`} aria-label={`Email ${p.email}`}>
+              <Icon name="mail" size={18} />
+            </a>
+          </li>
+        )
+      }
+    </ul>
+    <a class="to-top" href="#top">
+      Back to top <Icon name="arrow-up" size={14} />
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: 2rem;
+    color: var(--text-subtle);
+    font-size: 0.875rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .footer-social {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    color: var(--text-subtle);
+    transition:
+      color var(--dur) ease,
+      background-color var(--dur) ease;
+  }
+  .icon-link:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-subtle);
+    text-decoration: none;
+  }
+  .to-top:hover {
+    color: var(--accent);
+  }
+</style>

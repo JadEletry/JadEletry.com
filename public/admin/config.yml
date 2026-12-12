@@ -1,0 +1,182 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  ADMIN PANEL SETTINGS (Decap CMS)
+#  The ONE thing to change: `repo` below → "your-github-username/your-repo-name".
+#  Full setup steps: README.md → "Optional: admin panel".
+# ══════════════════════════════════════════════════════════════════════════════
+
+backend:
+  name: github
+  repo: JadEletry/JadEletry.com
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+# Lets you try the admin panel on your own computer with `npm run cms`
+# (no login needed there). Ignored on the live site.
+local_backend: true
+
+# Images you upload go into content/images/ (the site optimizes them).
+media_folder: content/images
+public_folder: /images
+
+collections:
+  # ─────────────────────────────────────────────────────────────── Projects
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Featured projects show first, then newest first.
+    folder: content/projects
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}}  ·  {{date | date('MMM YYYY')}}"
+    sortable_fields: [date, title, featured]
+    editor: { preview: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: One-sentence description, name: description, widget: text }
+      - label: Date
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        hint: Projects are sorted newest first.
+      - { label: Featured (pin to top), name: featured, widget: boolean, default: false }
+      - label: Tech tags
+        name: tags
+        widget: list
+        hint: Separate with commas, e.g. Python, SQL, Airflow
+      - { label: Screenshot, name: image, widget: image, required: false, hint: "Wide images (16:9, 1200px+) look best." }
+      - { label: Screenshot description (for screen readers), name: imageAlt, widget: string, required: false }
+      - { label: Live demo URL, name: demo, widget: string, required: false }
+      - { label: GitHub URL, name: github, widget: string, required: false }
+      - { label: Hide from live site (draft), name: draft, widget: boolean, default: false }
+      - label: Case study
+        name: body
+        widget: markdown
+        required: false
+        hint: "Optional. Suggested headings: Problem, Approach, Result. Leave empty for a card with links only."
+
+  # ───────────────────────────────────────────────────────────── Experience
+  - name: experience
+    label: Experience
+    label_singular: Job
+    description: One entry per role. Sorted automatically by start date.
+    folder: content/experience
+    create: true
+    slug: "{{company}}-{{title}}"
+    identifier_field: title
+    extension: md
+    format: frontmatter
+    summary: "{{title}}  ·  {{company}}  ({{start}} – {{end}})"
+    sortable_fields: [start, company]
+    editor: { preview: false }
+    fields:
+      - { label: Job title, name: title, widget: string }
+      - { label: Company, name: company, widget: string }
+      - { label: Company note, name: companyNote, widget: string, required: false, hint: 'e.g. "now deepidv" or "contract"' }
+      - { label: Company website, name: companyUrl, widget: string, required: false }
+      - { label: Location, name: location, widget: string, required: false }
+      - label: Start month
+        name: start
+        widget: string
+        pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM, e.g. 2024-05']
+        hint: "Format: YYYY-MM"
+      - label: End month
+        name: end
+        widget: string
+        required: false
+        pattern: ['^(\d{4}-(0[1-9]|1[0-2]))?$', 'Use YYYY-MM, or leave empty']
+        hint: "Format: YYYY-MM. Leave empty if you still work here."
+      - label: Bullet points (impact first)
+        name: bullets
+        widget: list
+        field: { label: Bullet, name: bullet, widget: text }
+      - { label: Tags, name: tags, widget: list, required: false, hint: Separate with commas }
+      - { label: Hide from live site (draft), name: draft, widget: boolean, default: false }
+
+  # ─────────────────────────────────────────────────── Skills + profile
+  - name: settings
+    label: Profile & skills
+    editor: { preview: false }
+    files:
+      - name: profile
+        label: Profile (name, links, About text)
+        file: content/profile.md
+        format: frontmatter
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Target role, name: role, widget: string }
+          - { label: One-line pitch, name: pitch, widget: text }
+          - { label: Location, name: location, widget: string, required: false }
+          - { label: Availability badge, name: availability, widget: string, required: false, hint: Leave empty to hide. }
+          - { label: Email, name: email, widget: string, required: false }
+          - { label: LinkedIn URL, name: linkedin, widget: string, required: false }
+          - { label: GitHub URL, name: github, widget: string, required: false }
+          - label: Resume (PDF)
+            name: resume
+            widget: file
+            required: false
+            media_folder: /public
+            public_folder: /
+            choose_url: true
+          - { label: Photo, name: photo, widget: image, required: false }
+          - { label: Photo description, name: photoAlt, widget: string, required: false }
+          - label: Quick facts
+            name: facts
+            widget: list
+            required: false
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Value, name: value, widget: string }
+          - label: Contact form endpoint
+            name: contactFormEndpoint
+            widget: string
+            required: false
+            hint: Leave empty on Netlify. Elsewhere, paste a Formspree URL.
+          - label: Theme
+            name: theme
+            widget: object
+            fields:
+              - { label: Accent color, name: accent, widget: select, options: [teal, blue, violet], default: teal }
+              - { label: Default theme, name: default, widget: select, options: [dark, light, system], default: dark }
+          - label: SEO (optional)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Page title, name: title, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+          - { label: About text, name: body, widget: markdown }
+
+      - name: skills
+        label: Skills
+        file: content/skills.yaml
+        fields:
+          - label: Categories
+            name: categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Category name, name: name, widget: string }
+              - label: Skills
+                name: skills
+                widget: list
+                summary: "{{fields.name}} ({{fields.level}})"
+                fields:
+                  - { label: Skill, name: name, widget: string }
+                  - label: Level
+                    name: level
+                    widget: select
+                    required: false
+                    options:
+                      - { label: "Advanced ●●●", value: advanced }
+                      - { label: "Proficient ●●○", value: proficient }
+                      - { label: "Familiar ●○○", value: familiar }

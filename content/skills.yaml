@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  SKILLS, grouped by category. Categories show in the order written here.
+#
+#  Each skill has a name and an optional level:
+#    advanced    ●●●   (you'd be comfortable teaching it)
+#    proficient  ●●○   (you use it independently at work)
+#    familiar    ●○○   (you've used it and can ramp up quickly)
+#  Leave the level out to show a plain tag.
+#  Shortcut: a skill can also be just a name, e.g.  - "Docker"
+#
+#  Levels below are a first draft. Adjust them to how you'd rate yourself.
+# ─────────────────────────────────────────────────────────────────────────────
+
+categories:
+  - name: "Data"
+    skills:
+      - { name: "SQL", level: advanced }
+      - { name: "PostgreSQL", level: proficient }
+      - { name: "BigQuery", level: proficient }
+      - { name: "Apache Beam / Dataflow", level: proficient }
+      - { name: "Pub/Sub", level: familiar }
+      - { name: "MongoDB", level: proficient }
+      - { name: "MySQL", level: proficient }
+      - { name: "DynamoDB", level: familiar }
+      - { name: "Pandas & NumPy", level: proficient }
+
+  - name: "Languages"
+    skills:
+      - { name: "Python", level: advanced }
+      - { name: "SQL", level: advanced }
+      - { name: "Java", level: proficient }
+      - { name: "JavaScript / TypeScript", level: proficient }
+      - { name: "Bash", level: proficient }
+      - { name: "Go", level: familiar }
+
+  - name: "Cloud & DevOps"
+    skills:
+      - { name: "AWS", level: proficient }
+      - { name: "Google Cloud", level: proficient }
+      - { name: "Terraform", level: proficient }
+      - { name: "Docker", level: proficient }
+      - { name: "Git & GitHub Actions", level: proficient }
+      - { name: "Kubernetes", level: familiar }
+      - { name: "Azure", level: familiar }
+
+  - name: "Frameworks & ML"
+    skills:
+      - { name: "React", level: proficient }
+      - { name: "Node.js / Express", level: proficient }
+      - { name: "Flask & Django", level: proficient }
+      - { name: "Spring Boot", level: familiar }
+      - { name: "scikit-learn", level: proficient }
+      - { name: "Streamlit", level: proficient }
+
+  - name: "Tools & practices"
+    skills:
+      - { name: "Jira", level: advanced }
+      - { name: "ServiceNow", level: advanced }
+      - { name: "QA testing", level: advanced }
+      - { name: "Postman", level: proficient }
+      - { name: "Agile / Scrum", level: proficient }
+      - { name: "CI/CD", level: proficient }
+
+  - name: "Security & APIs"
+    skills:
+      - { name: "REST APIs", level: proficient }
+      - { name: "API integrations", level: proficient }
+      - { name: "Checkmarx (SAST)", level: proficient }
+      - { name: "SonarQube", level: proficient }
+      - { name: "Threat modelling", level: proficient }
+      - { name: "Encryption (RSA)", level: familiar }
+      - { name: "Blockchain fundamentals", level: familiar }

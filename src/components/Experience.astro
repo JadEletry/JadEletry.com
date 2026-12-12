@@ -1,0 +1,333 @@
+---
+/** Vertical timeline built from content/experience/*.md (newest first). */
+import SectionHeading from './SectionHeading.astro';
+import type { Job } from '../lib/content';
+import { duration, escapeHtml, formatMonth, stripBrackets, textWithPlaceholders } from '../lib/format';
+
+interface Props {
+  jobs: Job[];
+  heading: { title: string; intro?: string };
+  /** The role you're aiming for (from profile.md), shown at the top of the career path. */
+  nextRole?: string;
+}
+const { jobs, heading, nextRole } = Astro.props;
+
+// Decorative "career path" drawing for wide screens: past roles flow up into the next one.
+const rows = [
+  ...(nextRole ? [{ title: stripBrackets(nextRole), sub: 'Next', kind: 'next' }] : []),
+  ...jobs.map((job) => ({
+    title: stripBrackets(job.data.company),
+    sub: `${job.data.start.slice(0, 4)}–${job.data.end ? job.data.end.slice(0, 4) : 'now'}`,
+    kind: job.data.end ? 'past' : 'current',
+  })),
+];
+const rowH = 66;
+const pathH = rows.length * rowH;
+const wireD = `M14 ${pathH - rowH / 2}V${rowH / 2}`;
+const careerSvg =
+  `<svg class="art" viewBox="0 0 224 ${pathH}" fill="none" aria-hidden="true" focusable="false">` +
+  `<path class="ws" d="${wireD}"/><path class="flow" pathLength="100" d="${wireD}" style="--t:4s"/>` +
+  `<path class="flow" pathLength="100" d="${wireD}" style="--t:4s;--d:-2s"/>` +
+  rows
+    .map((row, i) => {
+      const y = i * rowH + rowH / 2;
+      const node =
+        row.kind === 'next'
+          ? `<rect style="fill:var(--surface)" x="6" y="${y - 8}" width="16" height="16" rx="3" transform="rotate(45 14 ${y})"/><rect class="soft-a" x="6" y="${y - 8}" width="16" height="16" rx="3" transform="rotate(45 14 ${y})"/><rect class="a dash" x="6" y="${y - 8}" width="16" height="16" rx="3" transform="rotate(45 14 ${y})"/>`
+          : row.kind === 'current'
+            ? `<rect class="fill-a" x="8" y="${y - 6}" width="12" height="12" rx="2.5" transform="rotate(45 14 ${y})"/>`
+            : `<rect class="box" x="8" y="${y - 6}" width="12" height="12" rx="2.5" transform="rotate(45 14 ${y})"/>`;
+      return (
+        node +
+        `<text class="${row.kind === 'next' ? 'cp-title cp-next' : 'cp-title'}" x="40" y="${y - 2}">${escapeHtml(row.title)}</text>` +
+        `<text class="cp-sub" x="40" y="${y + 17}">${escapeHtml(row.sub)}</text>`
+      );
+    })
+    .join('') +
+  `</svg>`;
+---
+
+<section id="experience" class="section band" aria-labelledby="experience-title">
+  <div class="container">
+    <SectionHeading id="experience-title" {...heading} />
+
+    <div class="exp-layout">
+    <ol class="timeline">
+      {
+        jobs.map((job) => {
+          const j = job.data;
+          const isCurrent = !j.end;
+          return (
+            <li class:list={['job', { current: isCurrent }]} data-reveal>
+              <div class="job-when">
+                <p class="dates">
+                  <time datetime={j.start}>{formatMonth(j.start)}</time>
+                  <span aria-hidden="true"> – </span>
+                  <span class="sr-only"> to </span>
+                  {j.end ? <time datetime={j.end}>{formatMonth(j.end)}</time> : <span>Present</span>}
+                </p>
+                <p class="length">{duration(j.start, j.end)}</p>
+              </div>
+
+              <div class="job-body">
+                <h3 class="job-title">
+                  <span set:html={textWithPlaceholders(j.title)} />
+                  {isCurrent && <span class="badge">Current</span>}
+                </h3>
+                <p class="job-company">
+                  {j.companyUrl ? (
+                    <a href={j.companyUrl} target="_blank" rel="noopener" set:html={textWithPlaceholders(j.company)} />
+                  ) : (
+                    <span set:html={textWithPlaceholders(j.company)} />
+                  )}
+                  {j.companyNote && <span class="note">({j.companyNote})</span>}
+                  {j.location && <span class="sep" aria-hidden="true">·</span>}
+                  {j.location && <span class="loc" set:html={textWithPlaceholders(j.location)} />}
+                </p>
+
+                {j.bullets.length > 0 && (
+                  <ul class="bullets">
+                    {j.bullets.map((bullet) => (
+                      <li set:html={textWithPlaceholders(bullet)} />
+                    ))}
+                  </ul>
+                )}
+
+                {j.tags.length > 0 && (
+                  <ul class="tags" aria-label="Skills used">
+                    {j.tags.map((tag) => (
+                      <li class="tag">{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <aside class="career" aria-hidden="true" data-reveal>
+      <p class="career-title">Career path</p>
+      <Fragment set:html={careerSvg} />
+    </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-layout {
+    display: grid;
+    gap: 3rem;
+  }
+  .career {
+    display: none;
+  }
+  @media (min-width: 74rem) {
+    .exp-layout {
+      grid-template-columns: minmax(0, 1fr) 16.5rem;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .career {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      padding: 1.25rem 1.25rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+  }
+  .career-title {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-subtle);
+  }
+  .career :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .career :global(.cp-title) {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    fill: var(--text);
+  }
+  .career :global(.cp-next) {
+    fill: var(--accent);
+  }
+  .career :global(.cp-sub) {
+    font-size: 13px;
+    fill: var(--text-subtle);
+  }
+
+  .timeline {
+    --line-x: 0.375rem;
+    position: relative;
+    list-style: none;
+    display: grid;
+  }
+
+  /* One continuous wire... */
+  .timeline::before,
+  .timeline::after {
+    content: '';
+    position: absolute;
+    left: var(--line-x);
+    top: 0.7rem;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--border-strong) 80%, transparent);
+    pointer-events: none;
+  }
+  /* ...with a pulse of light travelling down it. */
+  .timeline::after {
+    left: calc(var(--line-x) - 0.5px);
+    width: 2px;
+    background: linear-gradient(transparent, var(--accent), transparent) no-repeat;
+    background-size: 100% 8rem;
+    animation: travel 7s linear infinite;
+    mask-image: linear-gradient(#000 75%, transparent);
+    -webkit-mask-image: linear-gradient(#000 75%, transparent);
+  }
+  @keyframes travel {
+    from {
+      background-position: 0 -8rem;
+    }
+    to {
+      background-position: 0 115%;
+    }
+  }
+
+  .job {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0 0 3.25rem 2.25rem;
+  }
+  .job:last-child {
+    padding-bottom: 0;
+  }
+
+  /* The node on the wire */
+  .job::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--line-x) - 0.375rem);
+    top: 0.4rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0.2rem;
+    background: var(--band);
+    border: 1.5px solid var(--wire-strong);
+    transform: rotate(45deg);
+  }
+  .job.current::after {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.35rem var(--accent-soft);
+    animation: node 2.8s ease-in-out infinite;
+  }
+  @keyframes node {
+    50% {
+      box-shadow: 0 0 0 0.6rem transparent;
+    }
+  }
+
+  .job-when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-subtle);
+  }
+  .dates {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .job-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: var(--step-2);
+    letter-spacing: -0.03em;
+  }
+  .badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .job-company {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.5rem;
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .job-company a {
+    color: var(--accent);
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur) ease;
+  }
+  .job-company a:hover {
+    text-decoration-color: currentColor;
+  }
+  .note,
+  .sep,
+  .loc {
+    color: var(--text-subtle);
+    font-weight: 400;
+  }
+
+  .bullets {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+    max-width: 64ch;
+  }
+  .bullets li::marker {
+    color: var(--accent);
+  }
+
+  .tags {
+    margin-top: 1.25rem;
+  }
+
+  /* Desktop: dates in their own column, left of the wire */
+  @media (min-width: 48rem) {
+    .timeline {
+      --when-w: 10rem;
+      --line-x: calc(var(--when-w) + 2.5rem);
+    }
+    .job {
+      grid-template-columns: var(--when-w) 1fr;
+      column-gap: 5rem;
+      padding-left: 0;
+      padding-bottom: 3.75rem;
+    }
+    .job-when {
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-top: 0.35rem;
+      text-align: right;
+      align-items: flex-end;
+    }
+  }
+</style>

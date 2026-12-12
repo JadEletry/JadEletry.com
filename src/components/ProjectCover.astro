@@ -1,0 +1,74 @@
+---
+/**
+ * Project cover.
+ *  - On cards: a small line drawing that matches the project (see src/lib/art.ts),
+ *    so the grid looks consistent whether or not you have screenshots.
+ *  - In the case study: your screenshot from content/images/ if there is one
+ *    (auto-converted to AVIF/WebP), otherwise the same drawing, larger.
+ */
+import { Picture } from 'astro:assets';
+import type { Project } from '../lib/content';
+import { guessArt, projectArt } from '../lib/art';
+import { stripBrackets } from '../lib/format';
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  project: Project;
+  /** "art" for cards, "image" to show the screenshot when there is one. */
+  prefer?: 'art' | 'image';
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+}
+const { project, prefer = 'art', sizes = '100vw', widths = [640, 960, 1440], eager = false } = Astro.props;
+const p = project.data;
+const image = prefer === 'image' ? resolveImage(p.image) : undefined;
+const tags = p.tags.map(stripBrackets);
+const drawing = projectArt(p.art ?? guessArt(stripBrackets(p.title), tags), project.id, tags);
+---
+
+<div class:list={['cover', { 'is-art': !image }]}>
+  {
+    image ? (
+      <Picture
+        src={image}
+        alt={p.imageAlt ?? ''}
+        widths={widths}
+        sizes={sizes}
+        formats={['avif', 'webp']}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    ) : (
+      <Fragment set:html={drawing} />
+    )
+  }
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+  .cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-out);
+  }
+  .is-art {
+    display: grid;
+    place-items: center;
+    padding: 4% 6%;
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 45%, var(--accent-glow), transparent 70%),
+      radial-gradient(var(--dot) 1px, transparent 1.2px) 0 0 / 16px 16px,
+      var(--bg-soft);
+  }
+  .is-art :global(svg) {
+    width: 100%;
+    height: 100%;
+    transition: transform 600ms var(--ease-out);
+  }
+</style>

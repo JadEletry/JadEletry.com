@@ -1,0 +1,118 @@
+---
+/**
+ * Page shell shared by every page: <head> (SEO, fonts, favicon), header,
+ * footer and the small client-side script. Text comes from content/profile.md.
+ */
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getProfile } from '../lib/content';
+import { stripBrackets, withBase } from '../lib/format';
+
+interface Props {
+  /** Page title. Defaults to "Name · Role". */
+  title?: string;
+  description?: string;
+  /** Hide this page from search engines (e.g. the thank-you page). */
+  noindex?: boolean;
+  /** Home page: enables the active-section highlight in the menu. */
+  isHome?: boolean;
+}
+
+const { data: p } = await getProfile();
+const name = stripBrackets(p.name);
+const role = stripBrackets(p.role);
+
+const title = Astro.props.title ?? p.seo.title ?? `${name} · ${role}`;
+const description = Astro.props.description ?? p.seo.description ?? stripBrackets(p.pitch);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(withBase('/og-image.png'), Astro.site).href;
+const isLight = p.theme.default === 'light';
+
+// Structured data so search engines understand this is a person's portfolio.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  jobTitle: role,
+  description: stripBrackets(p.pitch),
+  url: new URL(withBase('/'), Astro.site).href,
+  ...(p.location && {
+    address: { '@type': 'PostalAddress', addressLocality: stripBrackets(p.location) },
+  }),
+  sameAs: [p.linkedin, p.github].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-theme={isLight ? 'light' : 'dark'}
+  data-default-theme={p.theme.default}
+  data-accent={p.theme.accent}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Apply the saved theme before the page paints (prevents a flash). -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        var fallback = root.getAttribute('data-default-theme');
+        if (fallback === 'system') {
+          fallback = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        root.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : fallback || 'dark');
+      })();
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {Astro.props.noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={name} />
+    <meta name="theme-color" content={isLight ? '#fbfbfa' : '#0b0d10'} />
+
+    <!-- Link previews (LinkedIn, Slack, iMessage, X, ...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${name}, ${role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons (generated from your initials and accent color) -->
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={withBase('/sitemap.xml')} />
+
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-grotesk" preload />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header name={name} isHome={Astro.props.isHome ?? false} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer profile={p} />
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>
+

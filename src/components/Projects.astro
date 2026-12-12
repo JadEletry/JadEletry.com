@@ -1,0 +1,218 @@
+---
+/**
+ * Project grid built from content/projects/*.md.
+ * Order: featured first, then newest first (see src/lib/content.ts).
+ * Projects with case-study text open in a pop-up (and have their own page).
+ *
+ * When there are more than SHOW_ALL_UP_TO projects, only the featured ones
+ * show at first and the rest sit behind a "Show N more projects" button.
+ * (If none are featured, the first SHOW_ALL_UP_TO show.)
+ */
+import Icon from './Icon.astro';
+import CaseStudy from './CaseStudy.astro';
+import ProjectCard from './ProjectCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import { hasCaseStudy, type Project } from '../lib/content';
+import { withBase } from '../lib/format';
+
+interface Props {
+  projects: Project[];
+  heading: { title: string; intro?: string };
+  githubUrl?: string;
+}
+const { projects, heading, githubUrl } = Astro.props;
+
+const SHOW_ALL_UP_TO = 6;
+const featuredCount = projects.filter((project) => project.data.featured).length;
+const visibleCount =
+  projects.length <= SHOW_ALL_UP_TO ? projects.length : featuredCount || SHOW_ALL_UP_TO;
+const visible = projects.slice(0, visibleCount);
+const hidden = projects.slice(visibleCount);
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <SectionHeading id="projects-title" {...heading} />
+
+    <ul class="grid" role="list">
+      {visible.map((project, i) => <ProjectCard project={project} index={i} />)}
+    </ul>
+
+    {
+      hidden.length > 0 && (
+        <details class="more-projects">
+          <summary class="btn more-toggle">
+            <span class="when-closed">
+              Show {hidden.length} more project{hidden.length === 1 ? '' : 's'}
+            </span>
+            <span class="when-open">Show fewer projects</span>
+            <Icon name="chevron-down" />
+          </summary>
+          <ul class="grid" role="list">
+            {hidden.map((project, i) => (
+              <ProjectCard project={project} index={i} />
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    {
+      githubUrl && (
+        <p class="more" data-reveal>
+          <a class="link-arrow" href={githubUrl} target="_blank" rel="noopener">
+            More on GitHub
+            <Icon name="arrow-up-right" />
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      )
+    }
+  </div>
+
+  <!-- Case-study pop-ups (native <dialog>: keyboard and screen-reader friendly). -->
+  {
+    projects.filter(hasCaseStudy).map((project) => (
+      <dialog class="case-dialog" id={`case-${project.id}`} aria-labelledby={`case-${project.id}-title`}>
+        <div class="dialog-bar">
+          <a class="link-arrow" href={withBase(`/projects/${project.id}/`)}>
+            Open as page
+            <Icon name="arrow-up-right" />
+          </a>
+          <button class="dialog-close" type="button" data-dialog-close aria-label="Close case study">
+            <Icon name="x" size={20} />
+          </button>
+        </div>
+        <div class="dialog-body">
+          <CaseStudy project={project} titleId={`case-${project.id}-title`} />
+        </div>
+      </dialog>
+    ))
+  }
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    list-style: none;
+  }
+
+  /* ---- "Show more projects" ---- */
+  .more-projects {
+    margin-top: 2rem;
+  }
+  .more-projects[open] > .grid {
+    margin-top: 2rem;
+  }
+  .more-toggle {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    list-style: none;
+    cursor: pointer;
+  }
+  .more-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .more-toggle :global(svg) {
+    width: 1em;
+    height: 1em;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .more-projects[open] .more-toggle :global(svg) {
+    transform: rotate(180deg);
+  }
+  .more-projects[open] .when-closed,
+  .more-projects:not([open]) .when-open {
+    display: none;
+  }
+
+  .more {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  /* ---- Case-study dialog ---- */
+  .case-dialog {
+    width: min(50rem, 100% - 2rem);
+    max-height: min(88vh, 64rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.55);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .case-dialog::backdrop {
+    background: rgb(5 7 10 / 0.6);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .case-dialog[open] {
+    animation: dialog-in 320ms var(--ease-out);
+  }
+  .case-dialog[open]::backdrop {
+    animation: fade-in 320ms ease;
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .dialog-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .dialog-close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color var(--dur) ease;
+  }
+  .dialog-close:hover {
+    color: var(--text);
+  }
+  .dialog-body {
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+  }
+  @media (max-width: 40rem) {
+    .case-dialog {
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      height: 100%;
+      border-radius: 0;
+      border: 0;
+    }
+  }
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+</style>

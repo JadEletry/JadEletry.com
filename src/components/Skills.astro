@@ -1,0 +1,190 @@
+---
+/**
+ * Skills grouped by category, from content/skills.yaml.
+ * Each group gets a small icon picked from its name (database for "Data",
+ * cloud for "Cloud", and so on); see `glyphFor` below to change the rules.
+ */
+import SectionHeading from './SectionHeading.astro';
+import type { SkillCategory } from '../lib/content';
+import { textWithPlaceholders } from '../lib/format';
+
+interface Props {
+  categories: SkillCategory[];
+  heading: { title: string; intro?: string };
+}
+const { categories, heading } = Astro.props;
+
+const levels = {
+  advanced: 'Advanced',
+  proficient: 'Proficient',
+  familiar: 'Familiar',
+} as const;
+
+const usesLevels = categories.some((c) => c.data.skills.some((s) => s.level));
+
+// 24×24 line icons, drawn with the current text colour.
+const glyphs = {
+  database:
+    '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/>',
+  cloud: '<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/>',
+  network:
+    '<path d="M5.5 7 12 12l-6.5 5M12 12h6.5M12 5v14"/><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2"/>',
+  terminal: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15.5H17"/>',
+  shield: '<path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  stack: '<path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>',
+};
+function glyphFor(name: string) {
+  const n = name.toLowerCase();
+  if (/\bml\b|machine|model|\bai\b|framework/.test(n)) return glyphs.network;
+  if (/secur|auth/.test(n)) return glyphs.shield;
+  if (/data|sql|database|warehouse|analytics/.test(n)) return glyphs.database;
+  if (/cloud|devops|infra/.test(n)) return glyphs.cloud;
+  if (/language|code|program/.test(n)) return glyphs.code;
+  if (/tool|practice|workflow/.test(n)) return glyphs.terminal;
+  return glyphs.stack;
+}
+---
+
+<section id="skills" class="section band" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="head-row">
+      <SectionHeading id="skills-title" {...heading} />
+      {
+        usesLevels && (
+          <ul class="legend" aria-label="Proficiency levels" data-reveal>
+            {Object.entries(levels).map(([key, label]) => (
+              <li class={`skill lvl-${key}`}>{label}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="skills-grid">
+      {
+        categories.map((category, i) => (
+          <div class="group" data-reveal data-spotlight style={`--reveal-delay: ${(i % 3) * 70}ms`}>
+            <h3 class="group-title">
+              <span class="glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphFor(category.data.name)} />
+              </span>
+              {category.data.name}
+            </h3>
+            <ul class="skill-list">
+              {category.data.skills.map((skill) => (
+                <li class:list={['skill', skill.level && `lvl-${skill.level}`]}>
+                  <span set:html={textWithPlaceholders(skill.name)} />
+                  {skill.level && <span class="sr-only">, {levels[skill.level]}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0 2rem;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+    list-style: none;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.25rem);
+  }
+  .group {
+    position: relative;
+    isolation: isolate;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color var(--dur) ease;
+  }
+  .group::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(18rem circle at var(--mx, 0%) var(--my, 0%), var(--accent-glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+  .group:hover {
+    border-color: var(--border-strong);
+  }
+  .group:hover::before {
+    opacity: 1;
+  }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .glyph {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 0.7rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .glyph svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+  .skill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.38rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.35;
+  }
+  /* Levels: advanced = accent, proficient = plain, familiar = dashed */
+  .lvl-advanced {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .lvl-familiar {
+    border-style: dashed;
+    border-color: var(--border-strong);
+    background: transparent;
+    color: var(--text-subtle);
+  }
+</style>

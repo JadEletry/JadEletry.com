@@ -1,0 +1,297 @@
+---
+/** First screen: name, role, pitch and the two main buttons. */
+import Icon from './Icon.astro';
+import { heroPipeline } from '../lib/art';
+import type { Job, Profile } from '../lib/content';
+import { textWithPlaceholders } from '../lib/format';
+
+interface Props {
+  profile: Profile['data'];
+  /** Your current job (the newest one without an end date), if any. */
+  current?: Job['data'];
+}
+const { profile: p, current } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg dot-grid" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+    {
+      p.availability && (
+        <p class="availability">
+          <span class="pulse" aria-hidden="true" />
+          <span set:html={textWithPlaceholders(p.availability)} />
+        </p>
+      )
+    }
+
+    <h1 id="hero-title" class="hero-name" set:html={textWithPlaceholders(p.name)} />
+
+    <p class="hero-role">
+      <span class="role" set:html={textWithPlaceholders(p.role)} />
+      {p.location && <span class="dot" aria-hidden="true" />}
+      {p.location && <span class="location" set:html={textWithPlaceholders(p.location)} />}
+    </p>
+
+    <p class="hero-pitch" set:html={textWithPlaceholders(p.pitch)} />
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">
+        View my work
+        <Icon name="arrow-down" class="icon-nudge-down" />
+      </a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+
+    <ul class="hero-links">
+      {
+        p.linkedin && (
+          <li>
+            <a href={p.linkedin} target="_blank" rel="me noopener">
+              <Icon name="linkedin" size={16} />
+              LinkedIn
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        )
+      }
+      {
+        p.github && (
+          <li>
+            <a href={p.github} target="_blank" rel="me noopener">
+              <Icon name="github" size={16} />
+              GitHub
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        )
+      }
+      {
+        p.email && (
+          <li>
+            <a href={`mailto:${p.email}`}>
+              <Icon name="mail" size={16} />
+              Email
+            </a>
+          </li>
+        )
+      }
+    </ul>
+    </div>
+
+    <!-- Decorative: messy sources → pipeline → trusted data (drawn in src/lib/art.ts) -->
+    <div class="hero-art" set:html={heroPipeline()} />
+  </div>
+
+  {
+    current && (
+      <div class="container hero-footer">
+        <p class="now">
+          <span class="now-label">Now</span>
+          <span>
+            {current.title} <span class="at">at</span> {current.company}
+          </span>
+        </p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(calc(100svh - var(--header-h)), 54rem);
+    padding-block: clamp(3rem, 8vh, 6rem) 2rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Dot grid + soft accent glow behind the drawing. Purely decorative. */
+  .hero-bg {
+    position: absolute;
+    inset: calc(var(--header-h) * -1) 0 0;
+    z-index: -1;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 25%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 25%, transparent 75%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 40% 45% at 74% 48%, var(--accent-glow), transparent 70%);
+  }
+
+  .hero-inner {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+  @media (min-width: 60rem) {
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 38rem;
+    justify-self: center;
+  }
+  .hero-art :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 59.99rem) {
+    .hero-art {
+      max-width: 30rem;
+    }
+    /* Bigger labels when the drawing is shown small */
+    .hero-art :global(.t-label),
+    .hero-art :global(.t-step) {
+      font-size: 19px;
+    }
+    .hero-art :global(.t-title) {
+      font-size: 23px;
+    }
+  }
+
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .pulse {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  .hero-name {
+    font-size: var(--step-hero);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.85rem;
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-muted);
+  }
+  .role {
+    color: var(--text);
+  }
+  .location {
+    font-size: 0.8em;
+    color: var(--text-subtle);
+  }
+  .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero-pitch {
+    max-width: 30ch;
+    margin-top: 1.25rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.75rem;
+    list-style: none;
+  }
+  .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-block: 0.35rem;
+    color: var(--text-subtle);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color var(--dur) ease;
+  }
+  .hero-links a:hover {
+    color: var(--text);
+  }
+
+  .hero-footer {
+    margin-top: 3rem;
+  }
+  .now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.925rem;
+  }
+  .now-label {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .at {
+    color: var(--text-subtle);
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+/**
+ * One page per project that has a case study: /projects/<file-name>/
+ * Created automatically; useful for sharing a single project link.
+ */
+import Base from '../../layouts/Base.astro';
+import CaseStudy from '../../components/CaseStudy.astro';
+import Icon from '../../components/Icon.astro';
+import { getProfile, getProjects, hasCaseStudy, type Project } from '../../lib/content';
+import { stripBrackets, withBase } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.filter(hasCaseStudy).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { data: profile } = await getProfile();
+const title = `${stripBrackets(project.data.title)}: case study · ${stripBrackets(profile.name)}`;
+---
+
+<Base title={title} description={stripBrackets(project.data.description)}>
+  <div class="container page">
+    <a class="link-arrow back" href={withBase('/#projects')}>
+      <Icon name="arrow-left" />
+      All projects
+    </a>
+    <CaseStudy project={project} titleId="case-title" as="h1" />
+  </div>
+</Base>
+
+<style>
+  .page {
+    max-width: calc(48rem + var(--gutter) * 2);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--section-space);
+  }
+  .back {
+    margin-bottom: 2.5rem;
+  }
+  .back:hover :global(svg) {
+    transform: translateX(-2px);
+  }
+</style>

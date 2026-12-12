@@ -1,0 +1,267 @@
+---
+/** Sticky top bar: name, section links, theme toggle and mobile menu. */
+import Icon from './Icon.astro';
+import { initials, withBase } from '../lib/format';
+
+interface Props {
+  name: string;
+  isHome: boolean;
+}
+const { name, isHome } = Astro.props;
+
+// Menu items. Each `id` must match a section id on the home page.
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<header class="site-header" data-header data-home={isHome ? '' : undefined}>
+  <div class="container header-inner">
+    <a class="brand" href={withBase("/")}>
+      <span class="brand-mark" aria-hidden="true">{initials(name)}</span>
+      <span class="brand-name">{name}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        {
+          links.map((link) => (
+            <li>
+              <a class="nav-link" href={withBase(`/#${link.id}`)} data-nav-link={link.id}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+        <Icon name="sun" class="icon-sun" size={18} />
+        <Icon name="moon" class="icon-moon" size={18} />
+      </button>
+      <button
+        class="icon-btn nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" class="icon-menu" size={20} />
+        <Icon name="x" class="icon-close" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease,
+      backdrop-filter 250ms ease;
+  }
+  .site-header[data-scrolled],
+  .site-header[data-open] {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom-color: var(--border);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-right: auto;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent-contrast);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .brand:hover .brand-mark {
+    transform: rotate(-6deg);
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  .nav-link {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--dur) ease;
+  }
+  .nav-link:hover {
+    color: var(--text);
+  }
+  /* Active-section highlight */
+  .nav-link[aria-current] {
+    color: var(--text);
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0.2rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-50%) scale(0);
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .nav-link[aria-current]::after {
+    transform: translateX(-50%) scale(1);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+      color var(--dur) ease,
+      border-color var(--dur) ease,
+      background-color var(--dur) ease;
+  }
+  .icon-btn:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  /* Theme icon: show the sun in dark mode (click → light), moon in light mode.
+     :global() is needed because the <svg> lives inside the Icon component. */
+  .theme-toggle :global(.icon-moon),
+  :global([data-theme='light']) .theme-toggle :global(.icon-sun) {
+    display: none;
+  }
+  :global([data-theme='light']) .theme-toggle :global(.icon-moon) {
+    display: block;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+  .nav-toggle :global(.icon-close),
+  [data-open] .nav-toggle :global(.icon-menu) {
+    display: none;
+  }
+  [data-open] .nav-toggle :global(.icon-close) {
+    display: block;
+  }
+
+  /* ---- Mobile menu (below 48rem / 768px) ---- */
+  @media (max-width: 47.99rem) {
+    .nav-toggle {
+      display: grid;
+    }
+    .nav {
+      display: none;
+      position: absolute;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      padding: 0.75rem var(--gutter) 1.25rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    [data-open] .nav {
+      display: block;
+    }
+    .nav-list {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav-link {
+      padding: 0.85rem 0.25rem;
+      border-radius: 0;
+      font-size: 1.05rem;
+      border-bottom: 1px solid var(--border);
+    }
+    li:last-child .nav-link {
+      border-bottom: 0;
+    }
+    .nav-link::after {
+      left: auto;
+      right: 0.25rem;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%) scale(0);
+    }
+    .nav-link[aria-current]::after {
+      transform: translateY(-50%) scale(1);
+    }
+    /* Without JavaScript the menu can't open, so show links inline instead. */
+    :global(html:not(.js)) .nav {
+      display: block;
+      position: static;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+    }
+    :global(html:not(.js)) .nav-toggle {
+      display: none;
+    }
+    :global(html:not(.js)) .brand-name {
+      display: none;
+    }
+  }
+</style>

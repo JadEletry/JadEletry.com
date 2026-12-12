@@ -1,0 +1,86 @@
+---
+/**
+ * The longer write-up for a project (the text below the settings block in
+ * its .md file). Used in the pop-up on the home page and on /projects/<name>/.
+ */
+import ProjectCover from './ProjectCover.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import type { Project } from '../lib/content';
+import { formatDate, highlightPlaceholders, textWithPlaceholders } from '../lib/format';
+
+interface Props {
+  project: Project;
+  titleId: string;
+  /** "h1" on its own page, "h2" inside the pop-up. */
+  as?: 'h1' | 'h2';
+}
+const { project, titleId, as: Heading = 'h2' } = Astro.props;
+const p = project.data;
+const html = highlightPlaceholders(project.rendered?.html ?? '');
+---
+
+<article class="case">
+  <header class="case-head">
+    <p class="eyebrow">
+      Case study
+      <span aria-hidden="true">·</span>
+      <time datetime={p.date.toISOString().slice(0, 10)}>{formatDate(p.date)}</time>
+    </p>
+    <Heading id={titleId} class="case-title" set:html={textWithPlaceholders(p.title)} />
+    <p class="case-desc" set:html={textWithPlaceholders(p.description)} />
+    {
+      p.tags.length > 0 && (
+        <ul class="tags" aria-label="Technologies">
+          {p.tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="case-links"><ProjectLinks project={project} /></div>
+  </header>
+
+  <div class="case-cover">
+    <ProjectCover project={project} prefer="image" widths={[640, 960, 1440]} sizes="(min-width: 50rem) 46rem, 100vw" />
+  </div>
+
+  <div class="prose case-body" set:html={html} />
+</article>
+
+<style>
+  .case-head {
+    display: grid;
+    gap: 1rem;
+  }
+  .case-head .eyebrow {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--accent);
+  }
+  .case-title {
+    font-size: var(--step-3);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  .case-desc {
+    color: var(--text-muted);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .case-cover {
+    margin-top: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .case-body {
+    margin-top: 0.5rem;
+    max-width: none;
+  }
+</style>

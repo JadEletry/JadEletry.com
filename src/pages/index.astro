@@ -1,0 +1,51 @@
+---
+/**
+ * HOME PAGE. Puts the sections together in order.
+ * All text comes from /content, except the section headings just below,
+ * which you can reword here if you like.
+ */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import { getExperience, getProfile, getProjects, getSkills } from '../lib/content';
+
+// ── Section headings (optional to edit) ─────────────────────────────────────
+const headings = {
+  about: { title: 'From security to systems that ship.' },
+  experience: {
+    title: 'Where I’ve worked.',
+    intro: 'Security, operations and software development, each role building on the last.',
+  },
+  projects: {
+    title: 'Selected work.',
+    intro: 'Pipelines, cloud services, machine learning and apps. Open a project for the problem, approach and result.',
+  },
+  skills: { title: 'Tools of the trade.', intro: 'What I reach for, grouped by where it sits in the stack.' },
+  contact: {
+    title: 'Let’s work together.',
+    intro: 'Have a role in mind or a question about my work? Send a message or reach out directly.',
+  },
+};
+// ────────────────────────────────────────────────────────────────────────────
+
+const [profile, jobs, projects, skills] = await Promise.all([
+  getProfile(),
+  getExperience(),
+  getProjects(),
+  getSkills(),
+]);
+const current = jobs.find((job) => !job.data.end)?.data;
+---
+
+<Base isHome>
+  <Hero profile={profile.data} current={current} />
+  <About profile={profile} heading={headings.about} />
+  {jobs.length > 0 && <Experience jobs={jobs} heading={headings.experience} nextRole={profile.data.role} />}
+  {projects.length > 0 && <Projects projects={projects} heading={headings.projects} githubUrl={profile.data.github} />}
+  {skills.length > 0 && <Skills categories={skills} heading={headings.skills} />}
+  <Contact profile={profile.data} heading={headings.contact} />
+</Base>

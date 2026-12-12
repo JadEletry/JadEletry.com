@@ -1,0 +1,645 @@
+/* ==========================================================================
+   GLOBAL STYLES
+   Design tokens (colors, type, spacing) live at the top. Change the look of
+   the whole site here; the accent color is picked in content/profile.md.
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ------------------------------------------- */
+
+:root {
+  /* Type */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.07rem + 0.3vw, 1.3rem);
+  --step-2: clamp(1.3rem, 1.2rem + 0.55vw, 1.65rem);
+  --step-3: clamp(2rem, 1.55rem + 1.9vw, 3.1rem);
+  --step-hero: clamp(3rem, 1.9rem + 4.6vw, 5.75rem);
+
+  /* Space & shape */
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(4.5rem, 10vw, 8rem);
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.25rem;
+  --header-h: 4.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+
+  /* Dark theme (default) */
+  color-scheme: dark;
+  --bg: #090b0e;
+  --bg-soft: #0e1115;
+  --band: #0c0f13;
+  --surface: #11151a;
+  --surface-hover: #161b21;
+  --border: #1e242c;
+  --border-strong: #2d3540;
+  --text: #eef1f4;
+  --text-muted: #a3acb7;
+  --text-subtle: #8a939e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+
+  /* Line art (diagrams, covers, icons) */
+  --wire: #2b333d;
+  --wire-strong: #46515e;
+  --dot: rgb(255 255 255 / 0.07);
+
+  /* Accent: teal (dark) */
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-contrast: #032420;
+  --accent-soft: rgb(45 212 191 / 0.12);
+  --accent-glow: rgb(45 212 191 / 0.16);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f5f7f8;
+  --band: #f6f8f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafa;
+  --border: #e3e7ea;
+  --border-strong: #cdd4da;
+  --text: #0b1015;
+  --text-muted: #46505b;
+  --text-subtle: #5b6671;
+  --shadow: 0 1px 2px rgb(11 16 21 / 0.05), 0 18px 40px -20px rgb(11 16 21 / 0.2);
+
+  --wire: #d3dade;
+  --wire-strong: #a9b4bd;
+  --dot: rgb(11 16 21 / 0.08);
+
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(15 118 110 / 0.09);
+  --accent-glow: rgb(20 184 166 / 0.14);
+}
+
+/* Accent presets, chosen with `theme.accent` in content/profile.md */
+:root[data-accent='blue'] {
+  --accent: #6aa8ff;
+  --accent-strong: #93c0ff;
+  --accent-contrast: #061a33;
+  --accent-soft: rgb(106 168 255 / 0.13);
+  --accent-glow: rgb(106 168 255 / 0.16);
+}
+:root[data-accent='blue'][data-theme='light'] {
+  --accent: #1d4ed8;
+  --accent-strong: #1e40af;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(29 78 216 / 0.08);
+  --accent-glow: rgb(59 130 246 / 0.14);
+}
+:root[data-accent='violet'] {
+  --accent: #a995ff;
+  --accent-strong: #c4b5fd;
+  --accent-contrast: #1a1033;
+  --accent-soft: rgb(169 149 255 / 0.13);
+  --accent-glow: rgb(169 149 255 / 0.16);
+}
+:root[data-accent='violet'][data-theme='light'] {
+  --accent: #6d28d9;
+  --accent-strong: #5b21b6;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(109 40 217 / 0.08);
+  --accent-glow: rgb(139 92 246 / 0.14);
+}
+
+/* ---------- 2. Reset & base -------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth color change when switching themes (not on first paint). */
+.theme-ready body,
+.theme-ready .surface-transition {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Visually hidden but available to screen readers. */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- 3. Layout helpers ------------------------------------------ */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+  position: relative;
+}
+
+/* Every other section sits on a slightly different full-width band. */
+.section.band {
+  background: var(--band);
+  border-block: 1px solid var(--border);
+}
+
+/* Faint dot grid, used behind the hero and contact sections. */
+.dot-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* ---------- 4. Shared components --------------------------------------- */
+
+/* Buttons */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-border: var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--btn-border);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) ease,
+    border-color var(--dur) ease,
+    color var(--dur) ease,
+    transform var(--dur) var(--ease-out);
+}
+.btn:hover {
+  --btn-border: var(--text-subtle);
+  --btn-bg: var(--surface-hover);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--accent-contrast);
+  --btn-border: var(--accent);
+}
+.btn-primary:hover {
+  --btn-bg: var(--accent-strong);
+  --btn-border: var(--accent-strong);
+}
+.btn svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  transition: transform var(--dur) var(--ease-out);
+}
+.btn:hover .icon-nudge-down {
+  transform: translateY(2px);
+}
+.btn:hover .icon-nudge-right {
+  transform: translateX(2px);
+}
+
+/* Text link with arrow, e.g. "Live demo ↗" */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur) ease;
+}
+.link-arrow:hover {
+  color: var(--accent);
+}
+.link-arrow svg {
+  width: 0.95em;
+  height: 0.95em;
+  transition: transform var(--dur) var(--ease-out);
+}
+.link-arrow:hover svg {
+  transform: translate(1px, -1px);
+}
+
+/* Tech tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Small uppercase label */
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+}
+
+/* Long-form text from Markdown (About, case studies) */
+.prose {
+  color: var(--text-muted);
+  max-width: 65ch;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose a {
+  color: var(--accent);
+}
+.prose h2 {
+  margin-top: 2em;
+  color: var(--text);
+  font-size: var(--step-1);
+}
+.prose h3 {
+  margin-top: 1.6em;
+  color: var(--text);
+  font-size: var(--step-0);
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+.prose img {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* Placeholder highlight: only appears while running `npm run dev`. */
+mark.placeholder {
+  padding: 0 0.15em;
+  border-radius: 3px;
+  background: rgb(245 158 11 / 0.18);
+  outline: 1px dashed rgb(245 158 11 / 0.7);
+  color: inherit;
+}
+
+/* ---------- 5. Scroll reveal (subtle) ---------------------------------- */
+/* Only hides content when JavaScript is running, so nothing is lost without it. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 6. Line art ------------------------------------------------- */
+/* Shared classes for the small SVG drawings (hero pipeline, project covers). */
+
+.art {
+  overflow: visible;
+}
+.art .w {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .ws {
+  fill: none;
+  stroke: var(--wire-strong);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .a {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .box {
+  fill: var(--surface);
+  stroke: var(--wire-strong);
+  stroke-width: 1.25;
+}
+.art .box-a {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.art .fill {
+  fill: var(--wire);
+}
+.art .fill-s {
+  fill: var(--wire-strong);
+}
+.art .fill-a {
+  fill: var(--accent);
+}
+.art .soft-a {
+  fill: var(--accent-soft);
+}
+.art .dash {
+  stroke-dasharray: 2 3;
+}
+.art .cell {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1;
+}
+.art .col {
+  fill: var(--bg);
+  fill-opacity: 0.35;
+  stroke: var(--wire);
+  stroke-width: 1;
+}
+.art .port {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.art text {
+  font-family: var(--font-sans);
+  fill: var(--text-subtle);
+}
+.art .t-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  fill: var(--text);
+}
+.art .t-step {
+  font-size: 14px;
+  fill: var(--text-muted);
+}
+.art .t-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.art .t-glyph {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+.art .t-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--text-muted);
+}
+/* "Data" moving along a wire: a short dash travelling a pathLength="100" path. */
+.art .flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 100;
+  animation: flow var(--t, 3s) linear var(--d, 0s) infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.art .bob {
+  animation: bob 6s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.art .grow,
+.art .eq {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 3.2s ease-in-out var(--d, 0s) infinite;
+}
+.art .eq {
+  transform-origin: 50% 50%;
+  animation-duration: 1.3s;
+}
+@keyframes grow {
+  50% {
+    transform: scaleY(0.62);
+  }
+}
+.art .blink {
+  animation: blink 2.4s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art .flow {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 7. Print ---------------------------------------------------- */
+
+@media print {
+  .site-header,
+  .skip-link,
+  .theme-toggle,
+  .contact-form,
+  dialog {
+    display: none !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
