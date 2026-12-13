@@ -1,7 +1,7 @@
 ---
 title: "Software Developer"
 company: "DeepIDV"
-companyUrl: ""
+companyUrl: "https://www.deepidv.com"
 location: ""       # optional, e.g. "Toronto, ON"
 start: "2024-06"   # TODO: your real start month (YYYY-MM)
 end: "2025-08"     # TODO: your real end month (YYYY-MM)
