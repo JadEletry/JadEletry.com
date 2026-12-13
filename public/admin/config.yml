@@ -80,7 +80,7 @@ collections:
     fields:
       - { label: Job title, name: title, widget: string }
       - { label: Company, name: company, widget: string }
-      - { label: Company note, name: companyNote, widget: string, required: false, hint: 'e.g. "now deepidv" or "contract"' }
+      - { label: Company note, name: companyNote, widget: string, required: false, hint: 'e.g. "contract" or "formerly Acme"' }
       - { label: Company website, name: companyUrl, widget: string, required: false }
       - { label: Location, name: location, widget: string, required: false }
       - label: Start month

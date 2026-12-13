@@ -78,12 +78,12 @@ Most content is already filled in from the old jadeletry.com site, the resumes a
 | Where | What |
 | --- | --- |
 | `content/experience/ci-financial.md` | Real start month (currently a guess), city, and numbers for the bullets when you have them (the comment above the bullets shows an example) |
-| `content/experience/subprime-platforms.md` | Real start and end months (currently guesses), city, and numbers for the bullets when you have them |
+| `content/experience/deepidv.md` | Real start and end months (currently guesses), city, and numbers for the bullets when you have them |
 | `content/experience/sun-life-financial.md` | Check the job title. The 2025 resume says "Software Engineer – Information Security"; the 2024 one says "Engineering Intern – Information Security" |
 | `content/projects/cloud-risk-analysis.md` | Confirm the date, and add a GitHub link if the code is public |
 | `content/profile.md` | Confirm the target role ("Data Engineer") and the About text |
 | `content/skills.yaml` | The levels are a first draft. Adjust them to what you'd defend in an interview |
-| `public/Jad-Eletry-Resume.pdf` | This is the June 2025 resume. Replace it with one that includes CI Financial and Subprime/deepidv (keep the file name, or update `resume:` in `profile.md`) |
+| `public/Jad-Eletry-Resume.pdf` | This is the June 2025 resume. Replace it with one that includes CI Financial and DeepIDV (keep the file name, or update `resume:` in `profile.md`) |
 
 **Demo videos** live in `public/videos/` (about 140 MB in total). `npm run todo` lists any that a project links to but are missing. If you ever want a lighter repo, upload them to YouTube and paste those links into `demo:` instead.
 

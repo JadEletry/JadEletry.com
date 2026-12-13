@@ -9,7 +9,7 @@
 name: "Jad Eletry"
 role: "Data Engineer"                   # e.g. Data Engineer, AI Engineer, Backend Developer
 pitch: "I turn messy data and complex systems into reliable, useful products."
-location: "Pickering, Ontario"
+location: "Toronto, Ontario"
 
 # Small badge above your name. Delete the text (leave "") to hide it.
 availability: "Open to data engineering roles"
@@ -31,7 +31,7 @@ photoAlt: "Portrait of Jad Eletry"
 # Quick facts shown beside your About text.
 facts:
   - label: "Based in"
-    value: "Pickering, Ontario"
+    value: "Toronto, Ontario"
   - label: "Currently"
     value: "Technology Support Analyst at CI Financial"
   - label: "Education"
@@ -52,11 +52,11 @@ theme:
 # Leave "" to use your name, role and pitch automatically.
 seo:
   title: ""
-  description: "Jad Eletry is a data-focused software engineer in Pickering, Ontario, with experience across information security, technology support and production APIs."
+  description: "Jad Eletry is a data-focused software engineer in Toronto, Ontario, with experience across information security, technology support and production APIs."
 ---
 
 I started my career in **information security** at Sun Life Financial, automating threat detection and security checks inside the software delivery process. That taught me to look at systems the way an attacker would: where they break, what they expose, and how to make them resilient.
 
-From there I built **production software** at Subprime Platforms (now deepidv): APIs, server-side handling of private messages for the 2YOU chat app, and the first phase of a blockchain. Today I'm a **Technology Support Analyst at CI Financial**, the first responder for the Wealth Platform. Most of my day is spent in SQL, tracing issues back to their source, with Python for automation and QA testing of every release.
+From there I built **production software** at DeepIDV: APIs, server-side handling of private messages for the 2YOU chat app, and the first phase of a blockchain. Today I'm a **Technology Support Analyst at CI Financial**, the first responder for the Wealth Platform. Most of my day is spent in SQL, tracing issues back to their source, with Python for automation and QA testing of every release.
 
 Along the way I earned a B.Eng. in Software Engineering from Ontario Tech University and built cloud data pipelines, including one that processes more than a terabyte of driving data on Google Cloud. I'm now looking for a **data engineering** role where I can build pipelines and data models that people can trust.

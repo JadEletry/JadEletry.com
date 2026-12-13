@@ -21,7 +21,7 @@ categories:
       - { name: "Pub/Sub", level: familiar }
       - { name: "MongoDB", level: proficient }
       - { name: "MySQL", level: proficient }
-      - { name: "DynamoDB", level: familiar }
+      - { name: "DynamoDB", level: proficient }
       - { name: "Pandas & NumPy", level: proficient }
 
   - name: "Languages"
