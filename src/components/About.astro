@@ -8,7 +8,7 @@ import { resolveImage } from '../lib/images';
 
 interface Props {
   profile: Profile;
-  heading: { title: string };
+  heading: { title: string; intro?: string };
 }
 const { profile, heading } = Astro.props;
 const p = profile.data;
@@ -27,7 +27,7 @@ const query = [
 
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container">
-    <SectionHeading id="about-title" title={heading.title} />
+    <SectionHeading id="about-title" {...heading} />
 
     <div class="about-grid">
       <div class="prose about-text" data-reveal set:html={html} />

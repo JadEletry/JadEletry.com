@@ -220,7 +220,7 @@ To add something: **Projects → New Project →** fill in the form **→ Publis
 All of these are optional.
 
 - **Accent color and default theme:** `theme:` in `content/profile.md` (`teal`, `blue` or `violet`; `dark`, `light` or `system`).
-- **Section headings** ("Selected work.", "Tools of the trade.", …): at the top of `src/pages/index.astro`.
+- **Section headings and their one-line descriptions** ("Projects", "Skills", …): at the top of `src/pages/index.astro`.
 - **Colors, spacing, fonts:** the "Design tokens" block at the top of `src/styles/global.css`. The fonts are Inter (body) and Space Grotesk (headings), self-hosted and set in `astro.config.mjs`.
 - **Drawings:** the hero pipeline and the project-card drawings are plain SVG built in `src/lib/art.ts`. Pick a card's drawing with `art:` in its project file. They follow the theme and accent colour automatically, and stay still for visitors who turn off motion.
 - **Menu links:** `src/components/Header.astro`.
