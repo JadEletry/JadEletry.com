@@ -20,7 +20,18 @@ const levels = {
   familiar: 'Familiar',
 } as const;
 
-const usesLevels = categories.some((c) => c.data.skills.some((s) => s.level));
+// Advanced and proficient skills are chips; familiar ones are listed in a
+// plain "Also familiar with ..." line at the bottom of each card, the way a
+// resume would put it.
+const groups = categories.map((category) => {
+  const skills = category.data.skills;
+  return {
+    name: category.data.name,
+    chips: skills.filter((s) => s.level !== 'familiar'),
+    familiar: skills.filter((s) => s.level === 'familiar'),
+  };
+});
+const usesLevels = categories.some((c) => c.data.skills.some((s) => s.level === 'advanced'));
 
 // 24×24 line icons, drawn with the current text colour.
 const glyphs = {
@@ -52,10 +63,9 @@ function glyphFor(name: string) {
       <SectionHeading id="skills-title" {...heading} />
       {
         usesLevels && (
-          <ul class="legend" aria-label="Proficiency levels" data-reveal>
-            {Object.entries(levels).map(([key, label]) => (
-              <li class={`skill lvl-${key}`}>{label}</li>
-            ))}
+          <ul class="legend" aria-label="How to read the skills" data-reveal>
+            <li class="skill lvl-advanced">Advanced</li>
+            <li class="skill lvl-proficient">Proficient</li>
           </ul>
         )
       }
@@ -63,22 +73,30 @@ function glyphFor(name: string) {
 
     <div class="skills-grid">
       {
-        categories.map((category, i) => (
+        groups.map((group, i) => (
           <div class="group" data-reveal data-spotlight style={`--reveal-delay: ${(i % 3) * 70}ms`}>
             <h3 class="group-title">
               <span class="glyph" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphFor(category.data.name)} />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphFor(group.name)} />
               </span>
-              {category.data.name}
+              {group.name}
             </h3>
-            <ul class="skill-list">
-              {category.data.skills.map((skill) => (
-                <li class:list={['skill', skill.level && `lvl-${skill.level}`]}>
-                  <span set:html={textWithPlaceholders(skill.name)} />
-                  {skill.level && <span class="sr-only">, {levels[skill.level]}</span>}
-                </li>
-              ))}
-            </ul>
+            {group.chips.length > 0 && (
+              <ul class="skill-list">
+                {group.chips.map((skill) => (
+                  <li class:list={['skill', `lvl-${skill.level ?? 'proficient'}`]}>
+                    <span set:html={textWithPlaceholders(skill.name)} />
+                    {skill.level && <span class="sr-only">, {levels[skill.level]}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {group.familiar.length > 0 && (
+              <p class="familiar">
+                <span class="familiar-label">Also familiar with</span>{' '}
+                <span set:html={group.familiar.map((s) => textWithPlaceholders(s.name)).join(', ')} />
+              </p>
+            )}
           </div>
         ))
       }
@@ -110,6 +128,8 @@ function glyphFor(name: string) {
   .group {
     position: relative;
     isolation: isolate;
+    display: flex;
+    flex-direction: column;
     padding: 1.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -166,25 +186,40 @@ function glyphFor(name: string) {
   .skill {
     display: inline-flex;
     align-items: center;
-    padding: 0.38rem 0.75rem;
-    border: 1px solid var(--border);
+    gap: 0.45rem;
+    padding: 0.38rem 0.8rem;
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     background: var(--bg-soft);
-    color: var(--text-muted);
+    color: var(--text);
     font-size: 0.86rem;
     line-height: 1.35;
   }
-  /* Levels: advanced = accent, proficient = plain, familiar = dashed */
+  /* Advanced: accent fill, a little heavier, and a dot so it doesn't rely on colour alone. */
   .lvl-advanced {
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     background: var(--accent-soft);
-    color: var(--text);
-    font-weight: 500;
+    font-weight: 600;
   }
-  .lvl-familiar {
-    border-style: dashed;
-    border-color: var(--border-strong);
-    background: transparent;
+  .lvl-advanced::before {
+    content: '';
+    flex: none;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Familiar: plain sentence at the foot of the card. */
+  .familiar {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .familiar-label {
     color: var(--text-subtle);
   }
 </style>
+

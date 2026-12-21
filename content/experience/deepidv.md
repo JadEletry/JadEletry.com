@@ -1,14 +1,14 @@
 ---
-title: "Software Developer"
+title: "Full-Stack Engineer, Cloud & Development"
 company: "DeepIDV"
 companyUrl: "https://www.deepidv.com"
-location: ""       # optional, e.g. "Toronto, ON"
-start: "2024-06"   # TODO: your real start month (YYYY-MM)
-end: "2025-08"     # TODO: your real end month (YYYY-MM)
+location: "Toronto, ON"
+start: "2025-07"
+end: "2026-01"
 bullets:
-  # Add numbers when you have them, e.g. "shipped 6 production APIs serving 50k requests a day".
-  - "Built and shipped production APIs and the integrations behind them."
-  - "Built API integrations for the 2YOU chat app, including the server-side handling of private messages."
-  - "Moved to the DeepIDV app and helped build the initial phase of its blockchain."
-tags: ["REST APIs", "API integrations", "Real-time messaging", "Blockchain"]
+  - "Built full-stack features with React, React Native, Node.js and MongoDB."
+  - "Connected REST APIs to AWS services (Lambda, S3, DynamoDB) for real-time data exchange and cloud-based processing."
+  - "Built the server-side handling of private messages for the 2YOU chat app, then helped build the first phase of the DeepIDV blockchain."
+  - "Automated recurring data processing and system maintenance with Python and Bash."
+tags: ["React", "React Native", "Node.js", "MongoDB", "AWS Lambda", "DynamoDB"]
 ---

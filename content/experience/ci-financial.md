@@ -1,15 +1,16 @@
 ---
 # One file = one job. Copy content/_templates/experience.md to add another.
-title: "Technology Support Analyst"
+title: "Data & Application Support Analyst, Wealth Platform"
 company: "CI Financial"
 companyUrl: "https://www.cifinancial.com"
-location: ""       # optional, e.g. "Toronto, ON"
-start: "2025-09"   # TODO: your real start month (YYYY-MM)
+location: "Toronto, ON"
+start: "2026-01"
 end: ""            # leave empty while you still work here
 bullets:
-  # Add numbers when you have them, e.g. "resolving 40+ tickets a month with 95% closed within SLA".
-  - "First responder for Wealth Platform incidents, triaging and resolving Jira and ServiceNow tickets within SLA."
-  - "Trace account and data issues to their source with SQL, building a library of reusable diagnostic queries and automating recurring checks with Python."
-  - "QA-test development pushes before release, catching defects before they reach production."
-tags: ["SQL", "Python", "Jira", "ServiceNow", "QA testing"]
+  - "Write PostgreSQL queries for data validation and root cause analysis on a wealth management platform that holds more than 250,000 accounts."
+  - "Check API responses against the data underneath them, so integrity issues get caught before they reach advisors and clients."
+  - "Support a large data conversion moving close to 200,000 client and advisor portfolios onto the platform, keeping records accurate end to end."
+  - "Reproduce and triage platform defects in Jira, then write up findings that engineering can act on, working with the product, data and engineering teams to close them out."
+  - "Was the first member of the Wealth Platform support team, and now help onboard and mentor new hires."
+tags: ["PostgreSQL", "Data validation", "Root cause analysis", "APIs", "Data migration", "Jira"]
 ---

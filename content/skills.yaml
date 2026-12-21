@@ -2,13 +2,12 @@
 #  SKILLS, grouped by category. Categories show in the order written here.
 #
 #  Each skill has a name and an optional level:
-#    advanced    ●●●   (you'd be comfortable teaching it)
-#    proficient  ●●○   (you use it independently at work)
-#    familiar    ●○○   (you've used it and can ramp up quickly)
-#  Leave the level out to show a plain tag.
+#    advanced    highlighted chip with a dot   (you'd be comfortable teaching it)
+#    proficient  solid chip                    (you use it independently at work)
+#    familiar    listed in a line at the bottom of the card, "Also familiar with ..."
+#                                              (you've used it and can ramp up quickly)
+#  Leave the level out to show a solid chip, like proficient.
 #  Shortcut: a skill can also be just a name, e.g.  - "Docker"
-#
-#  Levels below are a first draft. Adjust them to how you'd rate yourself.
 # ─────────────────────────────────────────────────────────────────────────────
 
 categories:
@@ -16,13 +15,15 @@ categories:
     skills:
       - { name: "SQL", level: advanced }
       - { name: "PostgreSQL", level: proficient }
+      - { name: "Snowflake", level: proficient }
       - { name: "BigQuery", level: proficient }
       - { name: "Apache Beam / Dataflow", level: proficient }
-      - { name: "Pub/Sub", level: familiar }
-      - { name: "MongoDB", level: proficient }
       - { name: "MySQL", level: proficient }
       - { name: "DynamoDB", level: proficient }
+      - { name: "MongoDB", level: proficient }
       - { name: "Pandas & NumPy", level: proficient }
+      - { name: "Power BI", level: proficient }
+      - { name: "Pub/Sub", level: familiar }
 
   - name: "Languages"
     skills:
@@ -31,15 +32,18 @@ categories:
       - { name: "Java", level: proficient }
       - { name: "JavaScript / TypeScript", level: proficient }
       - { name: "Bash", level: proficient }
+      - { name: "C++", level: familiar }
       - { name: "Go", level: familiar }
 
   - name: "Cloud & DevOps"
     skills:
-      - { name: "AWS", level: proficient }
+      - { name: "AWS (Lambda, S3, DynamoDB)", level: proficient }
       - { name: "Google Cloud", level: proficient }
       - { name: "Terraform", level: proficient }
       - { name: "Docker", level: proficient }
+      - { name: "Linux", level: proficient }
       - { name: "Git & GitHub Actions", level: proficient }
+      - { name: "CI/CD", level: proficient }
       - { name: "Kubernetes", level: familiar }
       - { name: "Azure", level: familiar }
 
@@ -48,18 +52,21 @@ categories:
       - { name: "React", level: proficient }
       - { name: "Node.js / Express", level: proficient }
       - { name: "Flask & Django", level: proficient }
-      - { name: "Spring Boot", level: familiar }
       - { name: "scikit-learn", level: proficient }
       - { name: "Streamlit", level: proficient }
+      - { name: "LLM APIs (OpenAI)", level: proficient }
+      - { name: "Spring Boot", level: familiar }
 
   - name: "Tools & practices"
     skills:
+      - { name: "Data validation", level: advanced }
+      - { name: "Root cause analysis", level: advanced }
       - { name: "Jira", level: advanced }
       - { name: "ServiceNow", level: advanced }
       - { name: "QA testing", level: advanced }
       - { name: "Postman", level: proficient }
+      - { name: "pgAdmin", level: proficient }
       - { name: "Agile / Scrum", level: proficient }
-      - { name: "CI/CD", level: proficient }
 
   - name: "Security & APIs"
     skills:

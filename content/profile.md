@@ -16,7 +16,7 @@ availability: "Open to data engineering roles"
 
 # Contact links. Leave a link empty ("") to hide it.
 email: "jeletry@gmail.com"
-linkedin: "https://www.linkedin.com/in/jad-eletry"
+linkedin: "https://www.linkedin.com/in/jadeletry"
 github: "https://github.com/JadEletry"
 
 # Your resume. Put the PDF in the /public folder, then write its name here
@@ -33,11 +33,11 @@ facts:
   - label: "Based in"
     value: "Toronto, Ontario"
   - label: "Currently"
-    value: "Technology Support Analyst at CI Financial"
+    value: "Data & Application Support Analyst at CI Financial"
   - label: "Education"
     value: "B.Eng. (Hons) Software Engineering, IoT specialization · Ontario Tech University"
   - label: "Certifications"
-    value: "AWS Certified Cloud Practitioner · Microsoft Azure Fundamentals (AZ-900)"
+    value: "AWS Certified Cloud Practitioner · Microsoft Azure Fundamentals (AZ-900) · Snowflake Hands-On Essentials"
 
 # Contact form. Leave "" and it works automatically on Netlify (Netlify Forms).
 # On another host, paste a Formspree URL here (e.g. "https://formspree.io/f/abcdwxyz").
@@ -52,11 +52,11 @@ theme:
 # Leave "" to use your name, role and pitch automatically.
 seo:
   title: ""
-  description: "Jad Eletry is a data-focused software engineer in Toronto, Ontario, with experience across information security, technology support and production APIs."
+  description: "Jad Eletry is a data-focused software engineer in Toronto, working with production data on CI Financial's Wealth Platform after roles in security and full-stack cloud development."
 ---
 
-I started my career in **information security** at Sun Life Financial, automating threat detection and security checks inside the software delivery process. That taught me to look at systems the way an attacker would: where they break, what they expose, and how to make them resilient.
+I like the moment a messy problem finally makes sense. It usually starts with something small, like two screens that disagree about the same number, and ends a few queries later with the exact record or step where things went wrong.
 
-From there I built **production software** at DeepIDV: APIs, server-side handling of private messages for the 2YOU chat app, and the first phase of a blockchain. Today I'm a **Technology Support Analyst at CI Financial**, the first responder for the Wealth Platform. Most of my day is spent in SQL, tracing issues back to their source, with Python for automation and QA testing of every release.
+That's a big part of my job right now. I support CI Financial's Wealth Platform, which holds more than 250,000 accounts, and most days I'm in PostgreSQL working out whether a problem lives in the data, the API, or somewhere in between. I'm also helping move close to 200,000 client and advisor portfolios onto the platform. On a project like that, "mostly right" doesn't count.
 
-Along the way I earned a B.Eng. in Software Engineering from Ontario Tech University and built cloud data pipelines, including one that processes more than a terabyte of driving data on Google Cloud. I'm now looking for a **data engineering** role where I can build pipelines and data models that people can trust.
+I came to data through software. I've written security tooling at Sun Life and built full-stack features on AWS at DeepIDV, but the part I kept enjoying most was the data underneath, especially in side projects like a pipeline that works through more than a terabyte of driving data on Google Cloud. So that's where I'm heading. I want to be the data engineer who builds the pipelines nobody else has to worry about.
