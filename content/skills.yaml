@@ -14,8 +14,8 @@ categories:
   - name: "Data"
     skills:
       - { name: "SQL", level: advanced }
-      - { name: "PostgreSQL", level: proficient }
-      - { name: "Snowflake", level: proficient }
+      - { name: "PostgreSQL", level: advanced }
+      - { name: "Snowflake", level: advanced }
       - { name: "BigQuery", level: proficient }
       - { name: "Apache Beam / Dataflow", level: proficient }
       - { name: "MySQL", level: proficient }
@@ -37,24 +37,24 @@ categories:
 
   - name: "Cloud & DevOps"
     skills:
-      - { name: "AWS (Lambda, S3, DynamoDB)", level: proficient }
+      - { name: "AWS", level: advanced }
+      - { name: "CI/CD", level: advanced }
       - { name: "Google Cloud", level: proficient }
       - { name: "Terraform", level: proficient }
       - { name: "Docker", level: proficient }
       - { name: "Linux", level: proficient }
       - { name: "Git & GitHub Actions", level: proficient }
-      - { name: "CI/CD", level: proficient }
       - { name: "Kubernetes", level: familiar }
       - { name: "Azure", level: familiar }
 
   - name: "Frameworks & ML"
     skills:
+      - { name: "LLM APIs (OpenAI)", level: advanced }
       - { name: "React", level: proficient }
       - { name: "Node.js / Express", level: proficient }
       - { name: "Flask & Django", level: proficient }
       - { name: "scikit-learn", level: proficient }
       - { name: "Streamlit", level: proficient }
-      - { name: "LLM APIs (OpenAI)", level: proficient }
       - { name: "Spring Boot", level: familiar }
 
   - name: "Tools & practices"
@@ -70,8 +70,8 @@ categories:
 
   - name: "Security & APIs"
     skills:
+      - { name: "API integrations", level: advanced }
       - { name: "REST APIs", level: proficient }
-      - { name: "API integrations", level: proficient }
       - { name: "Checkmarx (SAST)", level: proficient }
       - { name: "SonarQube", level: proficient }
       - { name: "Threat modelling", level: proficient }
