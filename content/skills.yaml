@@ -2,11 +2,11 @@
 #  SKILLS, grouped by category. Categories show in the order written here.
 #
 #  Each skill has a name and an optional level:
-#    advanced    highlighted chip with a dot   (you'd be comfortable teaching it)
-#    proficient  solid chip                    (you use it independently at work)
+#    advanced    solid accent-coloured chip   (you'd be comfortable teaching it)
+#    proficient  light accent-tinted chip     (you use it independently at work)
 #    familiar    listed in a line at the bottom of the card, "Also familiar with ..."
-#                                              (you've used it and can ramp up quickly)
-#  Leave the level out to show a solid chip, like proficient.
+#                                             (you've used it and can ramp up quickly)
+#  Leave the level out to show a light chip, like proficient.
 #  Shortcut: a skill can also be just a name, e.g.  - "Docker"
 # ─────────────────────────────────────────────────────────────────────────────
 

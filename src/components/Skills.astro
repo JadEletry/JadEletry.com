@@ -183,31 +183,23 @@ function glyphFor(name: string) {
     gap: 0.5rem;
     list-style: none;
   }
+  /* Two shades of the accent: proficient = light tint, advanced = solid fill. */
   .skill {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
     padding: 0.38rem 0.8rem;
-    border: 1px solid var(--border-strong);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 999px;
-    background: var(--bg-soft);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
     color: var(--text);
     font-size: 0.86rem;
     line-height: 1.35;
   }
-  /* Advanced: accent fill, a little heavier, and a dot so it doesn't rely on colour alone. */
   .lvl-advanced {
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    background: var(--accent-soft);
-    font-weight: 600;
-  }
-  .lvl-advanced::before {
-    content: '';
-    flex: none;
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
+    border-color: var(--accent);
     background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
   }
 
   /* Familiar: plain sentence at the foot of the card. */
